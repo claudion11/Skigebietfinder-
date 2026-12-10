@@ -1,0 +1,102 @@
+/* Schlicht, mobile-first, eine Akzentfarbe. */
+:root {
+  --accent: #0b6bcb;
+  --accent-soft: #e6f0fb;
+  --text: #16202a;
+  --muted: #5d6b78;
+  --line: #e3e8ee;
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #4a9eff;
+    --accent-soft: #14273d;
+    --text: #e8edf2;
+    --muted: #93a1ae;
+    --line: #26313c;
+    --bg: #0e1419;
+    --card: #161e25;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+main, .top, .foot { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+.top { padding-top: max(20px, env(safe-area-inset-top)); }
+h1 { font-size: 1.15rem; margin: 0; }
+.sub { margin: 2px 0 16px; color: var(--muted); font-size: .9rem; }
+h2 { font-size: 1rem; margin: 0; }
+
+#banner {
+  background: var(--accent-soft); color: var(--text);
+  border-radius: var(--radius); padding: 10px 14px; margin-bottom: 12px; font-size: .9rem;
+}
+#banner button {
+  margin-top: 8px; font: inherit; border: 0; border-radius: 8px;
+  padding: 6px 12px; background: var(--accent); color: #fff;
+}
+
+/* Empfehlungskarten */
+.hero { display: grid; gap: 12px; margin-bottom: 24px; }
+@media (min-width: 560px) { .hero { grid-template-columns: 1fr 1fr; } }
+.pick {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; position: relative;
+}
+.pick .day { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+.pick .name { font-size: 1.25rem; font-weight: 650; margin: 4px 64px 6px 0; line-height: 1.2; }
+.pick .why { color: var(--muted); font-size: .92rem; }
+.pick .score {
+  position: absolute; top: 14px; right: 14px; width: 50px; height: 50px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 1.1rem;
+  background: var(--accent); color: #fff;
+}
+.pick.empty .name { color: var(--muted); font-weight: 500; }
+
+/* Tabs */
+.ranking-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.seg { display: inline-flex; background: var(--line); border-radius: 10px; padding: 3px; }
+.seg button {
+  font: inherit; font-size: .9rem; border: 0; background: transparent; color: var(--text);
+  padding: 5px 14px; border-radius: 8px; cursor: pointer;
+}
+.seg button[aria-selected="true"] { background: var(--card); color: var(--accent); font-weight: 600; }
+
+/* Liste */
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.list details {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.list summary {
+  list-style: none; cursor: pointer; padding: 12px 14px;
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center;
+}
+.list summary::-webkit-details-marker { display: none; }
+.list .rname { font-weight: 600; }
+.list .rscore { font-weight: 700; color: var(--accent); font-size: 1.1rem; }
+.list .bar { grid-column: 1 / -1; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.list .bar i { display: block; height: 100%; background: var(--accent); }
+.list .facts { grid-column: 1 / -1; color: var(--muted); font-size: .88rem; }
+.list details[open] summary { border-bottom: 1px solid var(--line); }
+
+.detail { padding: 10px 14px 14px; font-size: .9rem; }
+.detail .why { margin: 0 0 10px; }
+.detail table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+.detail th, .detail td { text-align: left; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.detail th { color: var(--muted); font-weight: 500; }
+.detail td { text-align: right; }
+.parts { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-bottom: 12px; }
+.parts .pbar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.parts .pbar i { display: block; height: 100%; background: var(--accent); }
+.parts .pv { color: var(--muted); font-variant-numeric: tabular-nums; }
+.detail a { color: var(--accent); }
+
+.foot { color: var(--muted); font-size: .8rem; padding: 28px 16px max(28px, env(safe-area-inset-bottom)); }
+.foot a { color: inherit; }

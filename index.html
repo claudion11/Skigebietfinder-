@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b6bcb">
+  <title>Wochenend-Skigebiet-Finder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Wochenend-Skigebiet-Finder</h1>
+    <p class="sub" id="meta">ab München · lädt …</p>
+  </header>
+
+  <main>
+    <div id="banner" hidden></div>
+    <section id="hero" class="hero" aria-label="Empfehlungen"></section>
+
+    <section class="ranking" aria-label="Ranking">
+      <div class="ranking-head">
+        <h2>Ranking</h2>
+        <div class="seg" role="tablist" id="dayTabs"></div>
+      </div>
+      <ol id="list" class="list"></ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Wetter: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) ·
+    Schneehöhe ist ein Modellwert ·
+    <a href="?demo">Demo-Daten</a>
+  </footer>
+
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>

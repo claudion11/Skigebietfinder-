@@ -1,0 +1,24 @@
+{
+  "_hinweis": "Gewichtungen müssen nicht 100 ergeben – sie werden automatisch ins Verhältnis gesetzt. Schwellenwerte steuern, ab wann ein Kriterium 0 bzw. volle Punkte gibt.",
+  "weights": {
+    "weather": 30,
+    "freshSnow": 25,
+    "snowDepth": 15,
+    "travel": 20,
+    "pass": 10
+  },
+  "passInvalidPenalty": 20,
+  "thresholds": {
+    "skiHours": { "from": 9, "to": 16 },
+    "sunHoursFull": 6,
+    "windCalmKmh": 20,
+    "windBadKmh": 60,
+    "gustBadKmh": 90,
+    "coldBadC": -18,
+    "freshSnowFullCm": 20,
+    "snowDepthMinCm": 30,
+    "snowDepthFullCm": 150,
+    "travelBestMin": 60,
+    "travelWorstMin": 240
+  }
+}

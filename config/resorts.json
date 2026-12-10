@@ -1,0 +1,24 @@
+{
+  "_hinweis": "Skigebiete. Koordinaten sind Näherungswerte (für die Wetterabfrage reicht ~1 km Genauigkeit, die Höhe wird separat übergeben). travelMinutes = Richtwert ab Schwabing Nord, Samstagmorgen.",
+  "origin": { "name": "München, Schwabing Nord", "lat": 48.1795, "lon": 11.5925 },
+  "resorts": [
+    {
+      "id": "skiwelt",
+      "name": "SkiWelt Wilder Kaiser – Brixental",
+      "valley": { "name": "Söll (Talstation)", "lat": 47.5022, "lon": 12.1963, "elevation": 700 },
+      "summit": { "name": "Hohe Salve", "lat": 47.4797, "lon": 12.2116, "elevation": 1829 },
+      "travelMinutes": 80,
+      "snowcardTirol": true,
+      "liftStatusUrl": "https://www.skiwelt.at"
+    },
+    {
+      "id": "kitzbuehel",
+      "name": "Kitzbühel",
+      "valley": { "name": "Kitzbühel (Hahnenkammbahn)", "lat": 47.4467, "lon": 12.3923, "elevation": 800 },
+      "summit": { "name": "Pengelstein", "lat": 47.4058, "lon": 12.3416, "elevation": 1938 },
+      "travelMinutes": 105,
+      "snowcardTirol": true,
+      "liftStatusUrl": "https://www.kitzski.at"
+    }
+  ]
+}

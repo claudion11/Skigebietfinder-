@@ -1,0 +1,10 @@
+{
+  "name": "wochenend-skigebiet-finder",
+  "private": true,
+  "type": "module",
+  "description": "Welches Skigebiet am Wochenende? Wetter + Score ab München.",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test test/*.test.js"
+  }
+}
