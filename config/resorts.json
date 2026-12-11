@@ -1,65 +1,675 @@
 {
-  "_hinweis": "Skigebiete. Koordinaten sind Näherungswerte (für die Wetterabfrage reicht ~1 km, die Höhe wird separat übergeben). travelMinutes = Richtwert ab Schwabing Nord, Samstagmorgen. snowStations = Namen der Messstationen des Lawinenwarndiensts Tirol (exakt wie in den Daten, null = keine passende Station, dann Modellwert).",
-  "origin": { "name": "München, Schwabing Nord", "lat": 48.1795, "lon": 11.5925 },
+  "_hinweis": "Skigebiete. Koordinaten sind Näherungswerte (~1 km reicht, die Höhe wird separat übergeben). travelMinutes = Richtwert ab Schwabing Nord, Samstagmorgen. snowcardTirol = nach bestem Wissen, bitte prüfen. snowStations = Messstationen des LWD Tirol (exakter Name, null = keine passende, dann Modellwert). avalancheRegion = Mikroregion von lawinen.report (null = nicht abgedeckt, z. B. Bayern). info = Richtwerte (Pistenkilometer, Lifte, Tageskarte Erwachsene Hauptsaison in €) ohne Gewähr. \"enabled\": false blendet ein Gebiet aus.",
+  "origin": {
+    "name": "München, Schwabing Nord",
+    "lat": 48.1795,
+    "lon": 11.5925
+  },
   "snowStationSources": [
     "https://wiski.tirol.gv.at/lawine/produkte/ogd.geojson",
     "https://static.avalanche.report/weather_stations/stations.geojson"
   ],
+  "avalancheSource": "https://avalanche.report/bulletins/latest/EUREGIO_de_CAAMLv6.json",
   "resorts": [
     {
       "id": "skiwelt",
       "name": "SkiWelt Wilder Kaiser – Brixental",
-      "valley": { "name": "Söll (Talstation)", "lat": 47.5022, "lon": 12.1963, "elevation": 700 },
-      "summit": { "name": "Hohe Salve", "lat": 47.4797, "lon": 12.2116, "elevation": 1829 },
+      "valley": {
+        "name": "Söll (Talstation)",
+        "lat": 47.5022,
+        "lon": 12.1963,
+        "elevation": 700
+      },
+      "summit": {
+        "name": "Hohe Salve",
+        "lat": 47.4797,
+        "lon": 12.2116,
+        "elevation": 1829
+      },
       "travelMinutes": 80,
       "snowcardTirol": true,
-      "snowStations": { "summit": "Kitzbüheler Horn Schneestation", "valley": "Kirchberg in Tirol" },
+      "snowStations": {
+        "summit": "Norderbergalm",
+        "valley": "Kirchberg in Tirol"
+      },
+      "avalancheRegion": "AT-07-17-01",
+      "info": {
+        "pisteKm": 275,
+        "lifts": 80,
+        "dayPassEur": 72
+      },
       "liftStatusUrl": "https://www.skiwelt.at",
       "bergfexUrl": null
     },
     {
       "id": "kitzbuehel",
       "name": "Kitzbühel",
-      "valley": { "name": "Kitzbühel (Hahnenkammbahn)", "lat": 47.4467, "lon": 12.3923, "elevation": 800 },
-      "summit": { "name": "Pengelstein", "lat": 47.4058, "lon": 12.3416, "elevation": 1938 },
+      "valley": {
+        "name": "Kitzbühel (Hahnenkammbahn)",
+        "lat": 47.4467,
+        "lon": 12.3923,
+        "elevation": 800
+      },
+      "summit": {
+        "name": "Pengelstein",
+        "lat": 47.4058,
+        "lon": 12.3416,
+        "elevation": 1938
+      },
       "travelMinutes": 105,
       "snowcardTirol": true,
-      "snowStations": { "summit": "Kitzbüheler Horn Schneestation", "valley": "Kirchberg in Tirol" },
+      "snowStations": {
+        "summit": "Kitzbüheler Horn Schneestation",
+        "valley": "Kirchberg in Tirol"
+      },
+      "avalancheRegion": "AT-07-17-02",
+      "info": {
+        "pisteKm": 234,
+        "lifts": 57,
+        "dayPassEur": 82
+      },
       "liftStatusUrl": "https://www.kitzski.at",
       "bergfexUrl": null
     },
     {
       "id": "alpbachtal",
       "name": "Ski Juwel Alpbachtal Wildschönau",
-      "valley": { "name": "Alpbach", "lat": 47.3989, "lon": 11.9446, "elevation": 975 },
-      "summit": { "name": "Wiedersberger Horn", "lat": 47.3720, "lon": 11.9350, "elevation": 2025 },
+      "valley": {
+        "name": "Alpbach",
+        "lat": 47.3989,
+        "lon": 11.9446,
+        "elevation": 975
+      },
+      "summit": {
+        "name": "Wiedersberger Horn",
+        "lat": 47.372,
+        "lon": 11.935,
+        "elevation": 2025
+      },
       "travelMinutes": 95,
       "snowcardTirol": true,
-      "snowStations": { "summit": "Alpbach Wiedersberger Horn", "valley": null },
+      "snowStations": {
+        "summit": "Alpbach Wiedersberger Horn",
+        "valley": null
+      },
+      "avalancheRegion": "AT-07-17-01",
+      "info": {
+        "pisteKm": 109,
+        "lifts": 45,
+        "dayPassEur": 67
+      },
       "liftStatusUrl": "https://www.skijuwel.com",
       "bergfexUrl": null
     },
     {
       "id": "hintertux",
       "name": "Hintertuxer Gletscher",
-      "valley": { "name": "Hintertux (Talstation)", "lat": 47.1110, "lon": 11.6820, "elevation": 1500 },
-      "summit": { "name": "Gefrorene Wand", "lat": 47.0750, "lon": 11.6750, "elevation": 3250 },
+      "valley": {
+        "name": "Hintertux (Talstation)",
+        "lat": 47.111,
+        "lon": 11.682,
+        "elevation": 1500
+      },
+      "summit": {
+        "name": "Gefrorene Wand",
+        "lat": 47.075,
+        "lon": 11.675,
+        "elevation": 3250
+      },
       "travelMinutes": 135,
       "snowcardTirol": true,
-      "snowStations": { "summit": null, "valley": "Lanersbach" },
-      "_snowStationsHinweis": "Keine Station auf dem Gletscher (Tuxerjoch 2380 m liegt viel tiefer) – Gipfel nutzt den Modellwert.",
+      "snowStations": {
+        "summit": null,
+        "valley": "Lanersbach"
+      },
+      "avalancheRegion": "AT-07-15",
+      "info": {
+        "pisteKm": 60,
+        "lifts": 21,
+        "dayPassEur": 70
+      },
       "liftStatusUrl": "https://www.hintertuxergletscher.at",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "_snowStationsHinweis": "Keine Station auf dem Gletscher (Tuxerjoch 2380 m liegt viel tiefer) – Gipfel nutzt den Modellwert."
     },
     {
       "id": "arlberg",
       "name": "Arlberg (St. Anton / Lech)",
-      "valley": { "name": "St. Anton (Galzigbahn)", "lat": 47.1295, "lon": 10.2650, "elevation": 1304 },
-      "summit": { "name": "Valluga", "lat": 47.1578, "lon": 10.2131, "elevation": 2650 },
+      "valley": {
+        "name": "St. Anton (Galzigbahn)",
+        "lat": 47.1295,
+        "lon": 10.265,
+        "elevation": 1304
+      },
+      "summit": {
+        "name": "Valluga",
+        "lat": 47.1578,
+        "lon": 10.2131,
+        "elevation": 2650
+      },
       "travelMinutes": 170,
       "snowcardTirol": false,
-      "snowStations": { "summit": "Kapall Schneestation", "valley": null },
+      "snowStations": {
+        "summit": "Ulmerhütte",
+        "valley": null
+      },
+      "avalancheRegion": "AT-07-07",
+      "info": {
+        "pisteKm": 305,
+        "lifts": 88,
+        "dayPassEur": 80
+      },
       "liftStatusUrl": "https://www.skiarlberg.at",
+      "bergfexUrl": null
+    },
+    {
+      "id": "zillertalarena",
+      "name": "Zillertal Arena",
+      "valley": {
+        "name": "Zell am Ziller (Rosenalmbahn)",
+        "lat": 47.2335,
+        "lon": 11.882,
+        "elevation": 580
+      },
+      "summit": {
+        "name": "Übergangsjoch",
+        "lat": 47.214,
+        "lon": 12.005,
+        "elevation": 2500
+      },
+      "travelMinutes": 105,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": "Wilde Krimml",
+        "valley": null
+      },
+      "avalancheRegion": "AT-07-17-01",
+      "info": {
+        "pisteKm": 150,
+        "lifts": 52,
+        "dayPassEur": 72
+      },
+      "liftStatusUrl": "https://www.zillertalarena.com",
+      "bergfexUrl": null
+    },
+    {
+      "id": "mayrhofen",
+      "name": "Mayrhofen (Penken / Ahorn)",
+      "valley": {
+        "name": "Mayrhofen (Penkenbahn)",
+        "lat": 47.167,
+        "lon": 11.865,
+        "elevation": 630
+      },
+      "summit": {
+        "name": "Penkenjoch",
+        "lat": 47.183,
+        "lon": 11.818,
+        "elevation": 2095
+      },
+      "travelMinutes": 110,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": "Lämmerbichlalm",
+        "valley": "Ginzling"
+      },
+      "avalancheRegion": "AT-07-16",
+      "info": {
+        "pisteKm": 142,
+        "lifts": 57,
+        "dayPassEur": 72
+      },
+      "liftStatusUrl": "https://www.mayrhofner-bergbahnen.com",
+      "bergfexUrl": null
+    },
+    {
+      "id": "hochzillertal",
+      "name": "Hochzillertal – Hochfügen",
+      "valley": {
+        "name": "Kaltenbach (Talstation)",
+        "lat": 47.286,
+        "lon": 11.878,
+        "elevation": 560
+      },
+      "summit": {
+        "name": "Kreuzjoch",
+        "lat": 47.266,
+        "lon": 11.816,
+        "elevation": 2500
+      },
+      "travelMinutes": 95,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": "Sonntagsköpfl",
+        "valley": null
+      },
+      "avalancheRegion": "AT-07-16",
+      "info": {
+        "pisteKm": 88,
+        "lifts": 33,
+        "dayPassEur": 68
+      },
+      "liftStatusUrl": "https://www.ski-optimal.at",
+      "bergfexUrl": null
+    },
+    {
+      "id": "stubai",
+      "name": "Stubaier Gletscher",
+      "valley": {
+        "name": "Mutterbergalm",
+        "lat": 47.008,
+        "lon": 11.117,
+        "elevation": 1750
+      },
+      "summit": {
+        "name": "Schaufeljoch",
+        "lat": 46.9772,
+        "lon": 11.1109,
+        "elevation": 3210
+      },
+      "travelMinutes": 135,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": "Stubaier Wildspitze Daunferner",
+        "valley": null
+      },
+      "avalancheRegion": "AT-07-22",
+      "info": {
+        "pisteKm": 64,
+        "lifts": 26,
+        "dayPassEur": 70
+      },
+      "liftStatusUrl": "https://www.stubaier-gletscher.com",
+      "bergfexUrl": null
+    },
+    {
+      "id": "soelden",
+      "name": "Sölden",
+      "valley": {
+        "name": "Sölden (Gaislachkoglbahn)",
+        "lat": 46.968,
+        "lon": 11.006,
+        "elevation": 1350
+      },
+      "summit": {
+        "name": "Gaislachkogl",
+        "lat": 46.948,
+        "lon": 10.964,
+        "elevation": 3058
+      },
+      "travelMinutes": 165,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": "Rettenbachferner",
+        "valley": "Sölden"
+      },
+      "avalancheRegion": "AT-07-20",
+      "info": {
+        "pisteKm": 144,
+        "lifts": 31,
+        "dayPassEur": 78
+      },
+      "liftStatusUrl": "https://www.soelden.com",
+      "bergfexUrl": null
+    },
+    {
+      "id": "obergurgl",
+      "name": "Obergurgl – Hochgurgl",
+      "valley": {
+        "name": "Obergurgl",
+        "lat": 46.87,
+        "lon": 11.027,
+        "elevation": 1930
+      },
+      "summit": {
+        "name": "Wurmkogl",
+        "lat": 46.84,
+        "lon": 11.046,
+        "elevation": 3080
+      },
+      "travelMinutes": 180,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": "Rosskar",
+        "valley": null
+      },
+      "avalancheRegion": "AT-07-21",
+      "info": {
+        "pisteKm": 112,
+        "lifts": 25,
+        "dayPassEur": 72
+      },
+      "liftStatusUrl": "https://www.obergurgl.com",
+      "bergfexUrl": null
+    },
+    {
+      "id": "axamerlizum",
+      "name": "Axamer Lizum",
+      "valley": {
+        "name": "Axamer Lizum (Talstation)",
+        "lat": 47.195,
+        "lon": 11.3,
+        "elevation": 1580
+      },
+      "summit": {
+        "name": "Hoadl",
+        "lat": 47.183,
+        "lon": 11.293,
+        "elevation": 2340
+      },
+      "travelMinutes": 110,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": "Speicherteich Axamer Lizum",
+        "valley": "Schlicker Alm"
+      },
+      "avalancheRegion": "AT-07-14-04",
+      "info": {
+        "pisteKm": 40,
+        "lifts": 10,
+        "dayPassEur": 55
+      },
+      "liftStatusUrl": "https://www.axamer-lizum.at",
+      "bergfexUrl": null
+    },
+    {
+      "id": "seefeld",
+      "name": "Seefeld (Rosshütte)",
+      "valley": {
+        "name": "Seefeld (Rosshütte-Talstation)",
+        "lat": 47.326,
+        "lon": 11.195,
+        "elevation": 1200
+      },
+      "summit": {
+        "name": "Seefelder Joch",
+        "lat": 47.324,
+        "lon": 11.232,
+        "elevation": 2064
+      },
+      "travelMinutes": 85,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": "Rauthhütte",
+        "valley": "Leutasch Kirchplatzl"
+      },
+      "avalancheRegion": "AT-07-04-01",
+      "info": {
+        "pisteKm": 20,
+        "lifts": 7,
+        "dayPassEur": 50
+      },
+      "liftStatusUrl": "https://www.rosshuette.at",
+      "bergfexUrl": null
+    },
+    {
+      "id": "ehrwald",
+      "name": "Ehrwalder Alm (Zugspitz Arena)",
+      "valley": {
+        "name": "Ehrwald (Talstation)",
+        "lat": 47.41,
+        "lon": 10.948,
+        "elevation": 1100
+      },
+      "summit": {
+        "name": "Ehrwalder Alm oben",
+        "lat": 47.387,
+        "lon": 10.94,
+        "elevation": 1900
+      },
+      "travelMinutes": 90,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": "Marienbergalm",
+        "valley": null
+      },
+      "avalancheRegion": "AT-07-03",
+      "info": {
+        "pisteKm": 27,
+        "lifts": 8,
+        "dayPassEur": 50
+      },
+      "liftStatusUrl": "https://www.ehrwalder-almbahn.at",
+      "bergfexUrl": null
+    },
+    {
+      "id": "stjohann",
+      "name": "St. Johann in Tirol",
+      "valley": {
+        "name": "St. Johann (Talstation)",
+        "lat": 47.518,
+        "lon": 12.425,
+        "elevation": 680
+      },
+      "summit": {
+        "name": "Harschbichl",
+        "lat": 47.496,
+        "lon": 12.428,
+        "elevation": 1700
+      },
+      "travelMinutes": 95,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": "Kitzbüheler Horn Schneestation",
+        "valley": null
+      },
+      "avalancheRegion": "AT-07-18",
+      "info": {
+        "pisteKm": 42,
+        "lifts": 17,
+        "dayPassEur": 58
+      },
+      "liftStatusUrl": "https://www.bergbahnen-stjohann.at",
+      "bergfexUrl": null
+    },
+    {
+      "id": "steinplatte",
+      "name": "Steinplatte Waidring",
+      "valley": {
+        "name": "Waidring (Talstation)",
+        "lat": 47.588,
+        "lon": 12.574,
+        "elevation": 780
+      },
+      "summit": {
+        "name": "Steinplatte",
+        "lat": 47.62,
+        "lon": 12.585,
+        "elevation": 1860
+      },
+      "travelMinutes": 95,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": null,
+        "valley": "St Ulrich am Pillersee"
+      },
+      "avalancheRegion": "AT-07-06",
+      "info": {
+        "pisteKm": 42,
+        "lifts": 12,
+        "dayPassEur": 58
+      },
+      "liftStatusUrl": "https://www.steinplatte.tirol",
+      "bergfexUrl": null
+    },
+    {
+      "id": "serfaus",
+      "name": "Serfaus – Fiss – Ladis",
+      "valley": {
+        "name": "Serfaus",
+        "lat": 47.039,
+        "lon": 10.606,
+        "elevation": 1430
+      },
+      "summit": {
+        "name": "Lazid / Masner",
+        "lat": 47.023,
+        "lon": 10.565,
+        "elevation": 2820
+      },
+      "travelMinutes": 160,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": "Serfaus Masner",
+        "valley": "Fiss"
+      },
+      "avalancheRegion": "AT-07-13",
+      "info": {
+        "pisteKm": 214,
+        "lifts": 68,
+        "dayPassEur": 74
+      },
+      "liftStatusUrl": "https://www.serfaus-fiss-ladis.at",
+      "bergfexUrl": null
+    },
+    {
+      "id": "kuehtai",
+      "name": "Kühtai",
+      "valley": {
+        "name": "Kühtai (Dorf)",
+        "lat": 47.214,
+        "lon": 11.024,
+        "elevation": 2020
+      },
+      "summit": {
+        "name": "Hohe Mut / Schwarzmoos",
+        "lat": 47.225,
+        "lon": 11.01,
+        "elevation": 2520
+      },
+      "travelMinutes": 120,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": "Gossenkölle",
+        "valley": null
+      },
+      "avalancheRegion": "AT-07-09",
+      "info": {
+        "pisteKm": 45,
+        "lifts": 12,
+        "dayPassEur": 55
+      },
+      "liftStatusUrl": "https://www.kuehtai.info",
+      "bergfexUrl": null
+    },
+    {
+      "id": "pitztal",
+      "name": "Pitztaler Gletscher",
+      "valley": {
+        "name": "Mittelberg (Gletscherexpress)",
+        "lat": 46.948,
+        "lon": 10.871,
+        "elevation": 1740
+      },
+      "summit": {
+        "name": "Hinterer Brunnenkogel",
+        "lat": 46.918,
+        "lon": 10.864,
+        "elevation": 3440
+      },
+      "travelMinutes": 175,
+      "snowcardTirol": true,
+      "snowStations": {
+        "summit": "Speicherteich Panorama",
+        "valley": null
+      },
+      "avalancheRegion": "AT-07-20",
+      "info": {
+        "pisteKm": 41,
+        "lifts": 12,
+        "dayPassEur": 65
+      },
+      "liftStatusUrl": "https://www.pitztaler-gletscher.at",
+      "bergfexUrl": null
+    },
+    {
+      "id": "garmisch",
+      "name": "Garmisch-Classic",
+      "valley": {
+        "name": "Garmisch (Hausbergbahn)",
+        "lat": 47.48,
+        "lon": 11.088,
+        "elevation": 750
+      },
+      "summit": {
+        "name": "Osterfelderkopf",
+        "lat": 47.451,
+        "lon": 11.043,
+        "elevation": 2050
+      },
+      "travelMinutes": 75,
+      "snowcardTirol": false,
+      "snowStations": {
+        "summit": null,
+        "valley": null
+      },
+      "avalancheRegion": null,
+      "info": {
+        "pisteKm": 40,
+        "lifts": 18,
+        "dayPassEur": 58
+      },
+      "liftStatusUrl": "https://zugspitze.de",
+      "bergfexUrl": null
+    },
+    {
+      "id": "sudelfeld",
+      "name": "Sudelfeld",
+      "valley": {
+        "name": "Sudelfeld (Talstation)",
+        "lat": 47.68,
+        "lon": 12.02,
+        "elevation": 1100
+      },
+      "summit": {
+        "name": "Vogelsang",
+        "lat": 47.672,
+        "lon": 12.024,
+        "elevation": 1563
+      },
+      "travelMinutes": 60,
+      "snowcardTirol": false,
+      "snowStations": {
+        "summit": null,
+        "valley": null
+      },
+      "avalancheRegion": null,
+      "info": {
+        "pisteKm": 31,
+        "lifts": 15,
+        "dayPassEur": 50
+      },
+      "liftStatusUrl": "https://www.sudelfeld.de",
+      "bergfexUrl": null
+    },
+    {
+      "id": "spitzingsee",
+      "name": "Spitzingsee",
+      "valley": {
+        "name": "Spitzingsee (Talstation)",
+        "lat": 47.662,
+        "lon": 11.887,
+        "elevation": 1080
+      },
+      "summit": {
+        "name": "Stümpfling",
+        "lat": 47.66,
+        "lon": 11.848,
+        "elevation": 1500
+      },
+      "travelMinutes": 60,
+      "snowcardTirol": false,
+      "snowStations": {
+        "summit": null,
+        "valley": null
+      },
+      "avalancheRegion": null,
+      "info": {
+        "pisteKm": 21,
+        "lifts": 12,
+        "dayPassEur": 45
+      },
+      "liftStatusUrl": "https://www.alpenplus.de",
       "bergfexUrl": null
     }
   ]
