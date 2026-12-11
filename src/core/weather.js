@@ -43,7 +43,13 @@ export function buildUrl(locations) {
 
 /** Fragt Open-Meteo ab. fetchFn ist austauschbar (Tests, Demo, Node-Job). */
 export async function fetchWeather(locations, fetchFn = fetch) {
-  const res = await fetchFn(buildUrl(locations));
+  let res;
+  try {
+    res = await fetchFn(buildUrl(locations));
+  } catch {
+    // Browser melden Sperren (z. B. Tageslimit, HTTP 429) nur als "Failed to fetch"
+    throw new Error('Wetterdienst Open-Meteo nicht erreichbar – evtl. Tageslimit erreicht oder offline');
+  }
   const json = await res.json();
   if (!res.ok || json.error) {
     throw new Error(`Open-Meteo: ${json.reason || res.status}`);
