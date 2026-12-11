@@ -77,7 +77,7 @@ bis zu 20 % ab.
 Einmalig im Repo auf GitHub: **Settings → Pages → Build and deployment →
 Source „Deploy from a branch“ → Branch `claude/weekend-ski-finder-p4d4x3`,
 Ordner `/ (root)` → Save.** Nach 1–2 Minuten ist die Seite unter
-`https://claudion11.github.io/skigebietfinder-/` erreichbar und
+`https://claudion11.github.io/Skigebietfinder-/` erreichbar und
 aktualisiert sich bei jedem Push von selbst.
 
 Die Datei `.nojekyll` sorgt dafür, dass GitHub die Dateien unverändert
