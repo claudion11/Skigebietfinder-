@@ -55,10 +55,48 @@ export function scoreDay(resort, summit, valley, cfg, measured = null) {
   let raw = 0;
   for (const [k, weight] of Object.entries(w)) raw += weight * (parts[k] ?? 0);
   let score = (100 * raw) / totalWeight;
-  if (!passValid(resort)) score -= cfg.passInvalidPenalty ?? 0;
+  const penalty = passValid(resort) ? 0 : cfg.passInvalidPenalty ?? 0;
+  score -= penalty;
   score = Math.round(Math.max(0, Math.min(100, score)));
 
-  return { score, parts, reasons: buildReasons(resort, summit, cfg, measured) };
+  return { score, parts, points: pointsFor(parts, cfg), penalty, reasons: buildReasons(resort, summit, cfg, measured) };
+}
+
+/**
+ * Punkte je Kriterium, so dass die Summe dem Score (vor Abzug) entspricht.
+ * Beispiel bei Gewicht 30 von 100: Wetter-Teilscore 0,8 → 24 von 30 Punkten.
+ */
+export function pointsFor(parts, cfg) {
+  const w = cfg.weights;
+  const total = Object.values(w).reduce((s, v) => s + v, 0) || 1;
+  const out = {};
+  for (const [k, weight] of Object.entries(w)) {
+    const max = (100 * weight) / total;
+    out[k] = { got: Math.round(max * (parts[k] ?? 0) * 10) / 10, max: Math.round(max * 10) / 10 };
+  }
+  return out;
+}
+
+export const PART_LABELS = {
+  weather: 'Wetter',
+  freshSnow: 'Neuschnee',
+  snowDepth: 'Schneehöhe',
+  travel: 'Anfahrt',
+  pass: 'Snowcard',
+};
+
+/**
+ * Warum liegt Gebiet a vor Gebiet b? Liefert die Kriterien, in denen a die
+ * meisten Punkte mehr holt, z. B. [{label:'Wetter', diff: 8}, …].
+ */
+export function explainLead(a, b, maxItems = 2) {
+  if (!a || !b) return [];
+  const diffs = Object.keys(a.points).map((k) => ({
+    key: k,
+    label: PART_LABELS[k] ?? k,
+    diff: Math.round(a.points[k].got - b.points[k].got - (k === 'pass' ? a.penalty - b.penalty : 0)),
+  }));
+  return diffs.filter((d) => d.diff >= 1).sort((x, y) => y.diff - x.diff).slice(0, maxItems);
 }
 
 /** "80" → "1:20 h" */

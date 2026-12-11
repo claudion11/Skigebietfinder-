@@ -7,6 +7,10 @@ import { summarizeDay } from '../src/core/weather.js';
 import { buildRecommendation } from '../src/core/recommend.js';
 import { demoFetch, stationNamesFrom } from '../src/dev/demo-data.js';
 import { stationReading } from '../src/core/stations.js';
+import { dangerFor } from '../src/core/avalanche.js';
+import { slimResult, findPreviousEntry, compareWithPrevious } from '../src/core/trend.js';
+import { formatNotification } from '../src/core/message.js';
+import { pointsFor, explainLead } from '../src/core/scoring.js';
 
 const cfg = JSON.parse(readFileSync(new URL('../config/weights.json', import.meta.url)));
 const resortsCfg = JSON.parse(readFileSync(new URL('../config/resorts.json', import.meta.url)));
@@ -78,7 +82,7 @@ test('summarizeDay: Neuschnee = 24 h vor 9 Uhr, Sonne nur Skizeit', () => {
 
 test('Gesamtablauf mit Demo-Daten liefert sortiertes Ranking für beide Tage', async () => {
   const now = new Date('2026-12-11T16:00:00Z');
-  const res = await buildRecommendation({ resortsCfg, weightsCfg: cfg, fetchFn: demoFetch(now, stationNamesFrom(resortsCfg)), now });
+  const res = await buildRecommendation({ resortsCfg, weightsCfg: cfg, fetchFn: demoFetch(now, resortsCfg), now });
   assert.equal(res.stationsAvailable, true);
   assert.equal(res.days.length, 2);
   for (const d of res.days) {
@@ -110,4 +114,52 @@ test('Konfiguration: Arlberg ohne Snowcard, alle Stationsnamen gesetzt oder null
     assert.ok(r.valley.elevation < r.summit.elevation, r.id);
     assert.ok('snowStations' in r, r.id);
   }
+});
+
+test('Lawinenstufe: Region inkl. Unterregion, Höhenaufteilung', () => {
+  const b = [{ regions: [{ regionID: 'AT-07-17' }], validTime: { endTime: 'x' },
+    dangerRatings: [{ mainValue: 'moderate', elevation: { upperBound: 'treeline' } }, { mainValue: 'considerable', elevation: { lowerBound: 'treeline' } }] }];
+  const d = dangerFor(b, 'AT-07-17-01');
+  assert.equal(d.level, 3);
+  assert.equal(d.below, 2);
+  assert.equal(d.above, 3);
+  assert.equal(d.bound, 'Waldgrenze');
+  assert.equal(dangerFor(b, 'AT-07-18'), null);
+  assert.equal(dangerFor(b, null), null);
+});
+
+test('Punkte ergeben zusammen den Score (ohne Abzug)', () => {
+  const r = scoreDay(resort, perfect, perfect, cfg);
+  const sum = Object.values(r.points).reduce((s, p) => s + p.got, 0);
+  assert.ok(Math.abs(sum - r.score) <= 1, `${sum} vs ${r.score}`);
+  assert.equal(pointsFor({ weather: 1 }, cfg).weather.max, 30);
+});
+
+test('explainLead nennt die größten Vorsprünge', () => {
+  const a = { points: { weather: { got: 25 }, freshSnow: { got: 20 }, travel: { got: 10 } }, penalty: 0 };
+  const b = { points: { weather: { got: 10 }, freshSnow: { got: 18 }, travel: { got: 15 } }, penalty: 0 };
+  assert.deepEqual(explainLead(a, b).map((x) => [x.label, x.diff]), [['Wetter', 15], ['Neuschnee', 2]]);
+});
+
+test('Vorwoche finden und vergleichen, Nachricht formatieren', async () => {
+  const now = new Date('2026-12-11T16:00:00Z');
+  const res = await buildRecommendation({ resortsCfg, weightsCfg: cfg, fetchFn: demoFetch(now, resortsCfg), now });
+  const slim = slimResult(res);
+  assert.equal(slim.saturday, '2026-12-12');
+  const prev = structuredClone(slim);
+  prev.saturday = '2026-12-05';
+  prev.days.forEach((d) => d.ranking.forEach((e) => { e.score -= 5; }));
+  const index = { entries: [
+    { file: 'a.json', saturday: '2026-11-28', generatedAt: '2026-11-27T16:00:00Z' },
+    { file: 'b.json', saturday: '2026-12-05', generatedAt: '2026-12-04T16:00:00Z' },
+  ] };
+  assert.equal(findPreviousEntry(index, '2026-12-12').file, 'b.json');
+  assert.equal(findPreviousEntry(index, '2026-12-19'), null);
+  const trend = compareWithPrevious(res, prev);
+  const first = res.days[0].ranking[0];
+  assert.equal(trend[res.days[0].key].byResort[first.resortId].delta, 5);
+  const msg = formatNotification(res, trend, 'https://x');
+  assert.match(msg.message, /^Sa, 12\.12\.: /);
+  assert.match(msg.message, /Vorwoche: /);
+  assert.match(msg.message, /Details: https:\/\/x$/);
 });

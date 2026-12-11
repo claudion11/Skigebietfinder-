@@ -1,0 +1,60 @@
+# Phase 2: Jeden Freitag um 17 Uhr (Berlin) die Wochenend-Empfehlung per ntfy
+# aufs Handy schicken und das Ergebnis für den Vorwochen-Vergleich speichern.
+#
+# GitHub rechnet Zeitpläne in UTC. 17 Uhr Berlin ist im Winter 16 Uhr UTC,
+# im Sommer 15 Uhr UTC – deshalb zwei Zeitpläne; der Schritt "Uhrzeit prüfen"
+# lässt nur den passenden laufen. Kann sich um einige Minuten verspäten.
+name: Freitags-Push
+
+on:
+  schedule:
+    - cron: '0 15 * * 5'
+    - cron: '0 16 * * 5'
+  workflow_dispatch: {}   # manuell starten: Actions → Freitags-Push → Run workflow
+
+permissions:
+  contents: write         # um history/ zu speichern
+
+concurrency:
+  group: friday-push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Uhrzeit prüfen
+        id: gate
+        run: |
+          offset=$(TZ=Europe/Berlin date +%z)   # +0100 Winter, +0200 Sommer
+          sched='${{ github.event.schedule }}'
+          go=false
+          if [ '${{ github.event_name }}' = 'workflow_dispatch' ]; then go=true; fi
+          if [ "$sched" = '0 16 * * 5' ] && [ "$offset" = '+0100' ]; then go=true; fi
+          if [ "$sched" = '0 15 * * 5' ] && [ "$offset" = '+0200' ]; then go=true; fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "Zeitplan '$sched', Offset $offset → go=$go"
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == 'true'
+        with:
+          node-version: 22
+
+      - name: Empfehlung berechnen und senden
+        if: steps.gate.outputs.go == 'true'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: node scripts/notify.js
+
+      - name: Ergebnis speichern (history/)
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          git config user.name "skifinder-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history/
+          git diff --cached --quiet && exit 0
+          git commit -m "Wochenend-Empfehlung $(TZ=Europe/Berlin date +%F)"
+          git push

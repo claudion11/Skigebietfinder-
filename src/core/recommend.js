@@ -6,7 +6,8 @@
 import { weekendDates, dayLabel } from './dates.js';
 import { locationsFor, fetchWeather, summarizeDay } from './weather.js';
 import { fetchStations, stationReading } from './stations.js';
-import { scoreDay } from './scoring.js';
+import { scoreDay, explainLead } from './scoring.js';
+import { fetchBulletins, dangerFor } from './avalanche.js';
 
 /**
  * @param {object} o
@@ -20,13 +21,13 @@ export async function buildRecommendation({ resortsCfg, weightsCfg, fetchFn = fe
   const locations = locationsFor(resorts);
   const skiHours = weightsCfg.thresholds.skiHours;
 
-  // Wetter ist Pflicht, Messstationen sind optional (Fehler → Modellwerte).
-  const [raw, stations] = await Promise.all([
+  // Wetter ist Pflicht. Messstationen und Lawinenbericht sind optional:
+  // schlägt ihr Abruf fehl, läuft alles mit Modellwerten bzw. ohne Lawinenstufe.
+  const optional = (p) => p.catch((err) => { console.warn(err.message); return null; });
+  const [raw, stations, bulletins] = await Promise.all([
     fetchWeather(locations, fetchFn),
-    fetchStations(resortsCfg.snowStationSources ?? [], fetchFn).catch((err) => {
-      console.warn(err.message);
-      return null;
-    }),
+    optional(fetchStations(resortsCfg.snowStationSources ?? [], fetchFn)),
+    resortsCfg.avalancheSource ? optional(fetchBulletins(resortsCfg.avalancheSource, fetchFn)) : null,
   ]);
 
   const measuredFor = (resort) => ({
@@ -43,13 +44,21 @@ export async function buildRecommendation({ resortsCfg, weightsCfg, fetchFn = fe
         const summit = summarizeDay(raw[si], date, skiHours);
         if (!valley || !summit) return null;
         const measured = measuredFor(resort);
-        const { score, parts, reasons } = scoreDay(resort, summit, valley, weightsCfg, measured);
-        return { resortId: resort.id, name: resort.name, score, parts, reasons, summit, valley, measured, resort };
+        const { score, parts, points, penalty, reasons } = scoreDay(resort, summit, valley, weightsCfg, measured);
+        return {
+          resortId: resort.id, name: resort.name, score, parts, points, penalty, reasons,
+          summit, valley, measured, avalanche: dangerFor(bulletins, resort.avalancheRegion), resort,
+        };
       })
       .filter(Boolean)
       .sort((a, b) => b.score - a.score);
-    return { key, date, label: dayLabel(date), ranking };
+    return { key, date, label: dayLabel(date), ranking, lead: explainLead(ranking[0], ranking[1]) };
   });
 
-  return { generatedAt: now.toISOString(), stationsAvailable: stations !== null, days };
+  return {
+    generatedAt: now.toISOString(),
+    stationsAvailable: stations !== null,
+    avalancheAvailable: bulletins !== null,
+    days,
+  };
 }

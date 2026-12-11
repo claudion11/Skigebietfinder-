@@ -64,10 +64,30 @@ export function demoStations(names = []) {
   };
 }
 
-/** fetch-Ersatz, der Demo-Daten liefert. stationNames: Namen aus resorts.json. */
-export function demoFetch(now = new Date(), stationNames = []) {
+/** Erfundener Lawinenbericht im CAAML-v6-Format. */
+export function demoBulletins(regionIds = []) {
+  const vals = ['low', 'moderate', 'considerable', 'moderate', 'high'];
+  return {
+    bulletins: regionIds.map((id, i) => ({
+      regions: [{ regionID: id }],
+      validTime: { endTime: new Date(Date.now() + 8 * 3600e3).toISOString() },
+      dangerRatings: [
+        { mainValue: vals[i % 3], elevation: { upperBound: 'treeline' } },
+        { mainValue: vals[(i % 4) + 1], elevation: { lowerBound: 'treeline' } },
+      ],
+    })),
+  };
+}
+
+/** fetch-Ersatz, der Demo-Daten liefert. resortsCfg: Inhalt von resorts.json. */
+export function demoFetch(now = new Date(), resortsCfg = { resorts: [] }) {
+  const regions = [...new Set(resortsCfg.resorts.map((r) => r.avalancheRegion).filter(Boolean))];
   return async (url) => {
-    const body = url.startsWith(OPEN_METEO_URL) ? demoResponse(url, now) : demoStations(stationNames);
+    let body;
+    if (url.startsWith(OPEN_METEO_URL)) body = demoResponse(url, now);
+    else if (url === resortsCfg.avalancheSource) body = demoBulletins(regions);
+    else if (url.startsWith('history/')) return { ok: false, status: 404, json: async () => ({}) };
+    else body = demoStations(stationNamesFrom(resortsCfg));
     return { ok: true, status: 200, json: async () => body };
   };
 }

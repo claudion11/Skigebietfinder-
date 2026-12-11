@@ -23,8 +23,14 @@ src/core/                  Logik ohne Oberfläche – läuft im Browser UND in N
   dates.js                 Welches Datum ist "Samstag"/"Sonntag"?
   weather.js               Open-Meteo abfragen, Stundenwerte → Tageswerte
   stations.js              Gemessene Schneehöhen der Tiroler Messstationen
-  scoring.js               Score 0–100 + Begründungstext
+  avalanche.js             Lawinenwarnstufe (lawinen.report), nur zur Info
+  scoring.js               Score 0–100, Punkte je Kriterium, Begründung
   recommend.js             Alles zusammen: Config rein → Empfehlung (JSON) raus
+  trend.js                 Vergleich mit der Vorwoche (liest history/)
+  message.js               Text der Freitags-Benachrichtigung
+scripts/notify.js          Freitags-Job: berechnen, per ntfy senden, speichern
+.github/workflows/         GitHub Action, die notify.js freitags startet
+history/                   Gespeicherte Empfehlungen (schreibt der Job selbst)
 src/ui/app.js              Zeichnet die Empfehlung ins HTML
 src/dev/demo-data.js       Erfundene Wetterdaten im Open-Meteo-Format
 test/                      Tests (node --test)
@@ -83,17 +89,28 @@ aktualisiert sich bei jedem Push von selbst.
 Die Datei `.nojekyll` sorgt dafür, dass GitHub die Dateien unverändert
 ausliefert.
 
-## Phase 2 (vorbereitet, noch nicht gebaut)
+## Phase 2: Freitags-Push per ntfy
 
-`buildRecommendation()` liefert reines JSON und läuft auch in Node 18+.
-Geplant:
+Jeden Freitag um 17 Uhr startet GitHub die Action `Freitags-Push`
+(`.github/workflows/friday-push.yml`). Sie
 
-- **GitHub Action**, freitags 17 Uhr (cron, Zeitzone beachten):
-  `node scripts/notify.js` → ruft `buildRecommendation()` auf →
-  schickt Kurztext per **ntfy.sh** (`POST https://ntfy.sh/<geheimes-topic>`)
-  aufs Handy.
-- **Trend:** Die Action speichert das Ergebnis als
-  `history/YYYY-WW.json` im Repo; die Seite vergleicht mit der Vorwoche.
+1. führt `node scripts/notify.js` aus – dieselbe Logik wie die Webseite,
+2. schickt die Empfehlung an dein ntfy-Topic (Titel, Sieger je Tag mit
+   Begründung, Zweitplatzierter, Sieger der Vorwoche, Link zur Seite),
+3. speichert das Ergebnis als `history/<datum>.json` und committet es.
+   Die Webseite zeigt daraus den Vergleich mit der Vorwoche (▲/▼ am Score).
+
+Einrichtung (einmalig): ntfy-App installieren, ein geheimes Topic
+abonnieren und denselben Namen auf GitHub als Secret `NTFY_TOPIC`
+hinterlegen (Settings → Secrets and variables → Actions). Testen über
+Actions → Freitags-Push → Run workflow.
+
+Lokal ausprobieren ohne zu senden:
+
+```bash
+node scripts/notify.js --dry-run          # echte Daten
+node scripts/notify.js --dry-run --demo   # erfundene Daten
+```
 
 ## Datenquellen
 
@@ -101,6 +118,10 @@ Geplant:
 - Schneehöhe gemessen: „Wetterstationsdaten Tirol“, Land Tirol –
   Lawinenwarndienst, CC BY 4.0 (data.gv.at). GeoJSON, ca. alle 10 Minuten
   aktualisiert, mit CORS-Freigabe → direkt im Browser nutzbar.
+- Lawinenwarnstufe: lawinen.report (Euregio Tirol–Südtirol–Trentino),
+  CC BY 4.0. Bayerische Gebiete sind dort nicht enthalten.
+- Pistenkilometer, Lifte, Tageskartenpreis: Richtwerte in `resorts.json`
+  → `info`, ohne Gewähr – bitte selbst aktualisieren.
 - Lifte/Pisten: Link zur offiziellen Seite je Gebiet. Optional
   `bergfexUrl` in `resorts.json` für einen Bergfex-Link. **Kein Scraping**:
   Bergfex blockiert automatische Abrufe (Bot-Schutz) und bietet keine

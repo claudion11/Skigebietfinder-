@@ -104,3 +104,19 @@ h2 { font-size: 1rem; margin: 0; }
 .detail small { color: var(--muted); }
 .detail th.col { text-align: right; white-space: nowrap; }
 .detail td { white-space: nowrap; padding-left: 8px; }
+
+.pick .lead { font-size: .88rem; margin-top: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { font-size: .78rem; background: var(--accent-soft); color: var(--text); border-radius: 999px; padding: 2px 9px; }
+.list .meta { font-size: .8rem; }
+.trend { font-size: .75rem; font-weight: 600; margin-right: 6px; color: var(--muted); }
+.trend.up { color: var(--accent); }
+.detail h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 6px; }
+.detail ul { padding-left: 18px; margin: 8px 0; }
+.detail li { margin-bottom: 6px; }
+.aval { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 700; font-size: .85rem; margin-right: 4px; }
+.more { display: block; width: 100%; margin-top: 8px; font: inherit; font-size: .92rem; color: var(--accent); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; cursor: pointer; }
+.explain-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-top: 24px; }
+.explain-box > summary { cursor: pointer; padding: 12px 14px; font-weight: 600; }
+.explain-box td { text-align: right; }
+code { font-size: .85em; }
