@@ -51,11 +51,28 @@ export function demoResponse(url, now = new Date()) {
   });
 }
 
-/** fetch-Ersatz, der Demo-Daten liefert. */
-export function demoFetch(now = new Date()) {
+/** Erfundene Messstationen im GeoJSON-Format des LWD Tirol. */
+export function demoStations(names = []) {
+  const rand = rng(names.join('').length || 1);
+  return {
+    type: 'FeatureCollection',
+    features: names.map((name) => ({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [11.5, 47.2, 1000 + Math.round(rand() * 1200)] },
+      properties: { name, HS: Math.round(20 + rand() * 120), HSD24: Math.round(rand() * 10), date: new Date().toISOString() },
+    })),
+  };
+}
+
+/** fetch-Ersatz, der Demo-Daten liefert. stationNames: Namen aus resorts.json. */
+export function demoFetch(now = new Date(), stationNames = []) {
   return async (url) => {
-    if (!url.startsWith(OPEN_METEO_URL)) throw new Error('demoFetch: unbekannte URL');
-    const body = demoResponse(url, now);
+    const body = url.startsWith(OPEN_METEO_URL) ? demoResponse(url, now) : demoStations(stationNames);
     return { ok: true, status: 200, json: async () => body };
   };
+}
+
+/** Alle in resorts.json eingetragenen Stationsnamen. */
+export function stationNamesFrom(resortsCfg) {
+  return [...new Set(resortsCfg.resorts.flatMap((r) => [r.snowStations?.summit, r.snowStations?.valley]).filter(Boolean))];
 }

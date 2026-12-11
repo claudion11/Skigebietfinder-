@@ -100,3 +100,7 @@ h2 { font-size: 1rem; margin: 0; }
 
 .foot { color: var(--muted); font-size: .8rem; padding: 28px 16px max(28px, env(safe-area-inset-bottom)); }
 .foot a { color: inherit; }
+.detail .note { color: var(--muted); font-size: .8rem; }
+.detail small { color: var(--muted); }
+.detail th.col { text-align: right; white-space: nowrap; }
+.detail td { white-space: nowrap; padding-left: 8px; }

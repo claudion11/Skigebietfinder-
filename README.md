@@ -22,6 +22,7 @@ config/weights.json        Gewichtungen + Schwellenwerte des Scores
 src/core/                  Logik ohne Oberfläche – läuft im Browser UND in Node
   dates.js                 Welches Datum ist "Samstag"/"Sonntag"?
   weather.js               Open-Meteo abfragen, Stundenwerte → Tageswerte
+  stations.js              Gemessene Schneehöhen der Tiroler Messstationen
   scoring.js               Score 0–100 + Begründungstext
   recommend.js             Alles zusammen: Config rein → Empfehlung (JSON) raus
 src/ui/app.js              Zeichnet die Empfehlung ins HTML
@@ -38,8 +39,13 @@ test/                      Tests (node --test)
    - Sonne, Wind, Temperatur **während der Skizeit** (Standard 9–16 Uhr)
    - Neuschnee = Schneefall der **24 h vor Liftbeginn**
    - Schneehöhe um 12 Uhr (Modellwert von Open-Meteo)
-4. `scoring.js` bewertet jedes Gebiet (Werte vom **Gipfel**).
-5. Die Oberfläche zeigt oben den Sieger je Tag, darunter das Ranking.
+4. Parallel holt `stations.js` die **gemessenen** Schneehöhen der
+   Messstationen des Lawinenwarndiensts Tirol. Welche Station zu welchem
+   Gebiet gehört, steht in `resorts.json` → `snowStations`. Für die
+   Bewertung zählt der Messwert am Berg; fehlt er, der Modellwert.
+   Sind die Stationen nicht erreichbar, läuft die App trotzdem weiter.
+5. `scoring.js` bewertet jedes Gebiet (Werte vom **Gipfel**).
+6. Die Oberfläche zeigt oben den Sieger je Tag, darunter das Ranking.
 
 ### So entsteht der Score
 
@@ -66,11 +72,16 @@ bis zu 20 % ab.
   Mit `"enabled": false` blendet man ein Gebiet aus.
 - **Anderer Skipass:** Feld `snowcardTirol` je Gebiet auf `true`/`false`.
 
-## Hosting
+## Hosting: GitHub Pages (kostenlos)
 
-Das Repo ist öffentlich → **GitHub Pages** (kostenlos):
-Settings → Pages → Source „Deploy from a branch“ → `main` / root.
-Alternativ Cloudflare Pages oder Netlify (ebenfalls kostenlos, kein Build-Schritt nötig).
+Einmalig im Repo auf GitHub: **Settings → Pages → Build and deployment →
+Source „Deploy from a branch“ → Branch `claude/weekend-ski-finder-p4d4x3`,
+Ordner `/ (root)` → Save.** Nach 1–2 Minuten ist die Seite unter
+`https://claudion11.github.io/skigebietfinder-/` erreichbar und
+aktualisiert sich bei jedem Push von selbst.
+
+Die Datei `.nojekyll` sorgt dafür, dass GitHub die Dateien unverändert
+ausliefert.
 
 ## Phase 2 (vorbereitet, noch nicht gebaut)
 
@@ -86,5 +97,11 @@ Geplant:
 
 ## Datenquellen
 
-- Wetter & Schneehöhe: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, kein Key)
-- Lifte/Pisten: vorerst Link zur offiziellen Seite je Gebiet
+- Wetter & Schneehöhe (Modell): [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, kein Key)
+- Schneehöhe gemessen: „Wetterstationsdaten Tirol“, Land Tirol –
+  Lawinenwarndienst, CC BY 4.0 (data.gv.at). GeoJSON, ca. alle 10 Minuten
+  aktualisiert, mit CORS-Freigabe → direkt im Browser nutzbar.
+- Lifte/Pisten: Link zur offiziellen Seite je Gebiet. Optional
+  `bergfexUrl` in `resorts.json` für einen Bergfex-Link. **Kein Scraping**:
+  Bergfex blockiert automatische Abrufe (Bot-Schutz) und bietet keine
+  offene Schnittstelle.

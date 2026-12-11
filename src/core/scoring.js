@@ -12,8 +12,18 @@ export function lin(x, a, b) {
   return Math.max(0, Math.min(1, t));
 }
 
+/**
+ * Schneehöhe am Berg für die Bewertung: gemessener Stationswert, falls
+ * vorhanden (zuverlässiger), sonst der Modellwert von Open-Meteo.
+ */
+export function effectiveSnowDepth(summit, measured) {
+  const m = measured?.summit?.snowDepthCm;
+  if (m !== undefined && m !== null) return { cm: m, source: 'gemessen' };
+  return { cm: summit.snowDepthCm, source: 'Modell' };
+}
+
 /** Teilscores (je 0…1). */
-export function partScores(resort, summit, valley, cfg) {
+export function partScores(resort, summit, valley, cfg, measured = null) {
   const t = cfg.thresholds;
 
   // Wetter: Sonne zählt am meisten, Wind und extreme Kälte ziehen ab.
@@ -28,7 +38,7 @@ export function partScores(resort, summit, valley, cfg) {
   return {
     weather,
     freshSnow: lin(summit.freshSnowCm, 0, t.freshSnowFullCm),
-    snowDepth: lin(summit.snowDepthCm, t.snowDepthMinCm, t.snowDepthFullCm),
+    snowDepth: lin(effectiveSnowDepth(summit, measured).cm, t.snowDepthMinCm, t.snowDepthFullCm),
     travel: lin(resort.travelMinutes, t.travelWorstMin, t.travelBestMin),
     pass: passValid(resort) ? 1 : 0,
   };
@@ -38,8 +48,8 @@ export function passValid(resort) {
   return resort.snowcardTirol === true;
 }
 
-export function scoreDay(resort, summit, valley, cfg) {
-  const parts = partScores(resort, summit, valley, cfg);
+export function scoreDay(resort, summit, valley, cfg, measured = null) {
+  const parts = partScores(resort, summit, valley, cfg, measured);
   const w = cfg.weights;
   const totalWeight = Object.values(w).reduce((s, v) => s + v, 0) || 1;
   let raw = 0;
@@ -48,7 +58,7 @@ export function scoreDay(resort, summit, valley, cfg) {
   if (!passValid(resort)) score -= cfg.passInvalidPenalty ?? 0;
   score = Math.round(Math.max(0, Math.min(100, score)));
 
-  return { score, parts, reasons: buildReasons(resort, summit, cfg) };
+  return { score, parts, reasons: buildReasons(resort, summit, cfg, measured) };
 }
 
 /** "80" → "1:20 h" */
@@ -59,7 +69,7 @@ export function fmtDuration(min) {
 }
 
 /** Kurze Begründung, z. B. ["15 cm Neuschnee", "Sonne ab 10 Uhr", "1:20 h Anfahrt"]. */
-export function buildReasons(resort, s, cfg) {
+export function buildReasons(resort, s, cfg, measured = null) {
   const t = cfg.thresholds;
   const r = [];
 
@@ -75,7 +85,8 @@ export function buildReasons(resort, s, cfg) {
   if (s.gustMax >= 70) r.push(`Böen bis ${s.gustMax} km/h`);
   else if (s.windMax >= 35) r.push(`Wind bis ${s.windMax} km/h`);
 
-  if (s.snowDepthCm !== null && s.snowDepthCm < 50) r.push(`wenig Schnee (${s.snowDepthCm} cm)`);
+  const depth = effectiveSnowDepth(s, measured).cm;
+  if (depth !== null && depth !== undefined && depth < 50) r.push(`wenig Schnee (${depth} cm am Berg)`);
 
   r.push(`${fmtDuration(resort.travelMinutes)} Anfahrt`);
   if (!passValid(resort)) r.push('keine Snowcard – Tageskarte nötig');

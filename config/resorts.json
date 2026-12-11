@@ -1,6 +1,10 @@
 {
-  "_hinweis": "Skigebiete. Koordinaten sind Näherungswerte (für die Wetterabfrage reicht ~1 km Genauigkeit, die Höhe wird separat übergeben). travelMinutes = Richtwert ab Schwabing Nord, Samstagmorgen.",
+  "_hinweis": "Skigebiete. Koordinaten sind Näherungswerte (für die Wetterabfrage reicht ~1 km, die Höhe wird separat übergeben). travelMinutes = Richtwert ab Schwabing Nord, Samstagmorgen. snowStations = Namen der Messstationen des Lawinenwarndiensts Tirol (exakt wie in den Daten, null = keine passende Station, dann Modellwert).",
   "origin": { "name": "München, Schwabing Nord", "lat": 48.1795, "lon": 11.5925 },
+  "snowStationSources": [
+    "https://wiski.tirol.gv.at/lawine/produkte/ogd.geojson",
+    "https://static.avalanche.report/weather_stations/stations.geojson"
+  ],
   "resorts": [
     {
       "id": "skiwelt",
@@ -9,7 +13,9 @@
       "summit": { "name": "Hohe Salve", "lat": 47.4797, "lon": 12.2116, "elevation": 1829 },
       "travelMinutes": 80,
       "snowcardTirol": true,
-      "liftStatusUrl": "https://www.skiwelt.at"
+      "snowStations": { "summit": "Kitzbüheler Horn Schneestation", "valley": "Kirchberg in Tirol" },
+      "liftStatusUrl": "https://www.skiwelt.at",
+      "bergfexUrl": null
     },
     {
       "id": "kitzbuehel",
@@ -18,7 +24,43 @@
       "summit": { "name": "Pengelstein", "lat": 47.4058, "lon": 12.3416, "elevation": 1938 },
       "travelMinutes": 105,
       "snowcardTirol": true,
-      "liftStatusUrl": "https://www.kitzski.at"
+      "snowStations": { "summit": "Kitzbüheler Horn Schneestation", "valley": "Kirchberg in Tirol" },
+      "liftStatusUrl": "https://www.kitzski.at",
+      "bergfexUrl": null
+    },
+    {
+      "id": "alpbachtal",
+      "name": "Ski Juwel Alpbachtal Wildschönau",
+      "valley": { "name": "Alpbach", "lat": 47.3989, "lon": 11.9446, "elevation": 975 },
+      "summit": { "name": "Wiedersberger Horn", "lat": 47.3720, "lon": 11.9350, "elevation": 2025 },
+      "travelMinutes": 95,
+      "snowcardTirol": true,
+      "snowStations": { "summit": "Alpbach Wiedersberger Horn", "valley": null },
+      "liftStatusUrl": "https://www.skijuwel.com",
+      "bergfexUrl": null
+    },
+    {
+      "id": "hintertux",
+      "name": "Hintertuxer Gletscher",
+      "valley": { "name": "Hintertux (Talstation)", "lat": 47.1110, "lon": 11.6820, "elevation": 1500 },
+      "summit": { "name": "Gefrorene Wand", "lat": 47.0750, "lon": 11.6750, "elevation": 3250 },
+      "travelMinutes": 135,
+      "snowcardTirol": true,
+      "snowStations": { "summit": null, "valley": "Lanersbach" },
+      "_snowStationsHinweis": "Keine Station auf dem Gletscher (Tuxerjoch 2380 m liegt viel tiefer) – Gipfel nutzt den Modellwert.",
+      "liftStatusUrl": "https://www.hintertuxergletscher.at",
+      "bergfexUrl": null
+    },
+    {
+      "id": "arlberg",
+      "name": "Arlberg (St. Anton / Lech)",
+      "valley": { "name": "St. Anton (Galzigbahn)", "lat": 47.1295, "lon": 10.2650, "elevation": 1304 },
+      "summit": { "name": "Valluga", "lat": 47.1578, "lon": 10.2131, "elevation": 2650 },
+      "travelMinutes": 170,
+      "snowcardTirol": false,
+      "snowStations": { "summit": "Kapall Schneestation", "valley": null },
+      "liftStatusUrl": "https://www.skiarlberg.at",
+      "bergfexUrl": null
     }
   ]
 }

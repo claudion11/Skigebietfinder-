@@ -5,7 +5,8 @@ import { lin, scoreDay, buildReasons, fmtDuration } from '../src/core/scoring.js
 import { weekendDates, dayLabel } from '../src/core/dates.js';
 import { summarizeDay } from '../src/core/weather.js';
 import { buildRecommendation } from '../src/core/recommend.js';
-import { demoFetch } from '../src/dev/demo-data.js';
+import { demoFetch, stationNamesFrom } from '../src/dev/demo-data.js';
+import { stationReading } from '../src/core/stations.js';
 
 const cfg = JSON.parse(readFileSync(new URL('../config/weights.json', import.meta.url)));
 const resortsCfg = JSON.parse(readFileSync(new URL('../config/resorts.json', import.meta.url)));
@@ -77,11 +78,36 @@ test('summarizeDay: Neuschnee = 24 h vor 9 Uhr, Sonne nur Skizeit', () => {
 
 test('Gesamtablauf mit Demo-Daten liefert sortiertes Ranking für beide Tage', async () => {
   const now = new Date('2026-12-11T16:00:00Z');
-  const res = await buildRecommendation({ resortsCfg, weightsCfg: cfg, fetchFn: demoFetch(now), now });
+  const res = await buildRecommendation({ resortsCfg, weightsCfg: cfg, fetchFn: demoFetch(now, stationNamesFrom(resortsCfg)), now });
+  assert.equal(res.stationsAvailable, true);
   assert.equal(res.days.length, 2);
   for (const d of res.days) {
     assert.equal(d.ranking.length, resortsCfg.resorts.length);
     const scores = d.ranking.map((e) => e.score);
     assert.deepEqual(scores, [...scores].sort((a, b) => b - a));
+  }
+});
+
+test('Messstation: Werte auslesen, unbekannte Station → null', () => {
+  const features = [{ geometry: { coordinates: [11.9, 47.3, 1834] }, properties: { name: 'A', HS: 59.4, HSD24: 12.2, date: 'x' } }];
+  assert.deepEqual(stationReading(features, 'A'), { name: 'A', elevation: 1834, snowDepthCm: 59, change24hCm: 12, measuredAt: 'x' });
+  assert.equal(stationReading(features, 'B'), null);
+  assert.equal(stationReading(null, 'A'), null);
+});
+
+test('gemessene Schneehöhe hat Vorrang vor Modellwert', () => {
+  const lowModel = { ...perfect, snowDepthCm: 10 };
+  const withStation = scoreDay(resort, lowModel, lowModel, cfg, { summit: { snowDepthCm: 200 } });
+  const without = scoreDay(resort, lowModel, lowModel, cfg);
+  assert.equal(withStation.parts.snowDepth, 1);
+  assert.equal(without.parts.snowDepth, 0);
+});
+
+test('Konfiguration: Arlberg ohne Snowcard, alle Stationsnamen gesetzt oder null', () => {
+  const arl = resortsCfg.resorts.find((r) => r.id === 'arlberg');
+  assert.equal(arl.snowcardTirol, false);
+  for (const r of resortsCfg.resorts) {
+    assert.ok(r.valley.elevation < r.summit.elevation, r.id);
+    assert.ok('snowStations' in r, r.id);
   }
 });
