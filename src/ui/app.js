@@ -252,6 +252,21 @@ desktopQuery.addEventListener('change', () => {
 });
 window.addEventListener('resize', () => moveSegThumb(false));
 
+// Hinweis "Als App installieren": nur auf iPhone/iPad, nur im Browser
+// (nicht, wenn die App schon vom Home-Bildschirm läuft), wegklickbar.
+(function installHint() {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPad mit Desktop-Modus
+  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const dismissed = localStorage.getItem('skifinder:installHintClosed') === '1';
+  if (!ios || standalone || dismissed) return;
+  $('install').hidden = false;
+  $('installClose').onclick = () => {
+    $('install').hidden = true;
+    try { localStorage.setItem('skifinder:installHintClosed', '1'); } catch { /* egal */ }
+  };
+})();
+
 // Offline-Fähigkeit
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});

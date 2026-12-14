@@ -110,6 +110,26 @@ body.scrolled .navbar span { opacity: 1; }
   color: var(--accent); font-weight: 600; font-size: 0.88rem;
 }
 
+/* ---------- Hinweis "Als App installieren" ----------------------------- */
+
+.install {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 16px 14px; padding: 12px 10px 12px 12px;
+  background: var(--card); border-radius: var(--radius);
+}
+.install-icon { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 0.6rem; box-shadow: 0 0 0 0.5px var(--sep); }
+.install-text { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 0.82rem; color: var(--label2); }
+.install-text b { color: var(--label); font-size: 0.92rem; font-weight: 600; }
+.install-text em { font-style: normal; color: var(--label); font-weight: 500; }
+.share-icon { width: 0.85em; height: 1.05em; vertical-align: -0.15em; color: var(--accent); }
+.install-close {
+  flex: none; align-self: flex-start;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  display: grid; place-items: center; text-align: center;
+  background: var(--fill); color: var(--label2); font-size: 1.05rem; line-height: 1;
+}
+@media (min-width: 900px) { .install { display: none !important; } }
+
 /* ---------- Ziehen zum Aktualisieren ------------------------------------ */
 
 .ptr {

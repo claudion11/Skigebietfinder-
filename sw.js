@@ -4,7 +4,7 @@
 // Fremde APIs (Wetter, Messstationen) werden hier NICHT gecacht;
 // das letzte Ergebnis merkt sich die App selbst (localStorage).
 
-const CACHE = 'skifinder-v1';
+const CACHE = 'skifinder-v2';
 const PRECACHE = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'config/resorts.json', 'config/weights.json',
