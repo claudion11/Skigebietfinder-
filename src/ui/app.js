@@ -1,29 +1,34 @@
-// Oberfläche: lädt Konfiguration, holt die Empfehlung und zeichnet sie.
-// Die eigentliche Logik steckt in src/core/ – hier nur Darstellung.
+// Steuerung der Oberfläche: lädt Daten, merkt sich den Zustand und
+// zeichnet je nach Bildschirm das iPhone-Layout (Sheet) oder das
+// Mac-Layout (Seitenleiste + Detailspalte).
 
 import { buildRecommendation } from '../core/recommend.js';
-import { fmtDuration, passValid, effectiveSnowDepth, PART_LABELS } from '../core/scoring.js';
 import { findPreviousEntry, compareWithPrevious } from '../core/trend.js';
 import { demoFetch } from '../dev/demo-data.js';
+import { heroCard, rankRow, detail, explain, sources, esc } from './views.js';
+import { createSheet } from './sheet.js';
+import { createSpringValue } from './spring.js';
+import { pullToRefresh, daySwipe } from './gestures.js';
 
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmt = (v, unit) => (v === null || v === undefined ? '–' : `${v}${unit}`);
-const num = (v) => String(v).replace('.', ',');
 const SHOW_FIRST = 8;
+const desktopQuery = matchMedia('(min-width: 900px)');
+const isDesktop = () => desktopQuery.matches;
 
-let state = { result: null, weightsCfg: null, trend: null, activeDay: null, demo: false, showAll: false, staleError: null };
+const state = {
+  resortsCfg: null, weightsCfg: null, result: null, trend: null,
+  activeDay: null, showAll: false, demo: false, staleError: null,
+  selected: null, // Mac: { type: 'resort', id, day } | { type: 'explain' } | { type: 'sources' }
+};
 
-// Letztes erfolgreiches Ergebnis im Browser merken: spart Abfragen (1 h)
-// und zeigt bei einem Fehler wenigstens den letzten Stand.
-const CACHE_KEY = 'skifinder:v2';
+// ---------- Daten ----------------------------------------------------
+
+// Letztes Ergebnis im Browser merken: spart Abfragen (1 h) und zeigt
+// bei einem Fehler wenigstens den letzten Stand.
+const CACHE_KEY = 'skifinder:v3';
 const CACHE_MAX_AGE_MS = 60 * 60 * 1000;
-function readCache() {
-  try { return JSON.parse(localStorage.getItem(CACHE_KEY)); } catch { return null; }
-}
-function writeCache(result) {
-  try { localStorage.setItem(CACHE_KEY, JSON.stringify(result)); } catch { /* egal */ }
-}
+const readCache = () => { try { return JSON.parse(localStorage.getItem(CACHE_KEY)); } catch { return null; } };
+const writeCache = (r) => { try { localStorage.setItem(CACHE_KEY, JSON.stringify(r)); } catch { /* egal */ } };
 
 async function loadJson(path) {
   const res = await fetch(path, { cache: 'no-cache' });
@@ -35,14 +40,11 @@ async function run(demo, force = false) {
   state.demo = demo;
   state.staleError = null;
   $('meta').textContent = 'ab München · lädt …';
-  $('banner').hidden = true;
   try {
-    const [resortsCfg, weightsCfg] = await Promise.all([
-      loadJson('config/resorts.json'),
-      loadJson('config/weights.json'),
-    ]);
-    state.weightsCfg = weightsCfg;
-
+    if (!state.resortsCfg || force) {
+      [state.resortsCfg, state.weightsCfg] = await Promise.all([loadJson('config/resorts.json'), loadJson('config/weights.json')]);
+    }
+    const { resortsCfg, weightsCfg } = state;
     const cached = readCache();
     const fresh = cached && Date.now() - new Date(cached.generatedAt) < CACHE_MAX_AGE_MS;
     let result;
@@ -51,8 +53,7 @@ async function run(demo, force = false) {
     } else {
       try {
         result = await buildRecommendation({
-          resortsCfg,
-          weightsCfg,
+          resortsCfg, weightsCfg,
           fetchFn: demo ? demoFetch(new Date(), resortsCfg) : fetch.bind(window),
         });
         if (!demo) writeCache(result);
@@ -62,228 +63,198 @@ async function run(demo, force = false) {
         state.staleError = err.message;
       }
     }
+    // Fotos/Infos immer aus der aktuellen Konfiguration (auch bei Cache-Treffern)
+    const byId = Object.fromEntries(resortsCfg.resorts.map((r) => [r.id, r]));
+    result.days.forEach((d) => d.ranking.forEach((e) => { e.resort = byId[e.resortId] ?? e.resort; }));
+
     state.result = result;
     state.activeDay = state.activeDay ?? result.days[0]?.key;
     state.trend = demo ? null : await loadTrend(result);
+    if (!state.selected) {
+      const d = result.days.find((x) => x.key === state.activeDay);
+      if (d?.ranking[0]) state.selected = { type: 'resort', id: d.ranking[0].resortId, day: d.key };
+    }
     render();
 
-    const time = new Date(result.generatedAt).toLocaleString('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
-    $('meta').textContent = `ab ${resortsCfg.origin.name} · ${result.days[0]?.ranking.length ?? 0} Gebiete · Stand ${time}`;
-    if (demo) showBanner('Demo-Modus: erfundene Daten. <a href="./">Echte Daten laden</a>');
-    else if (state.staleError) showBanner(`Aktuelle Daten nicht abrufbar (${esc(state.staleError)}) – du siehst den letzten gespeicherten Stand.`);
-    else if (!result.stationsAvailable) showBanner('Messstationen gerade nicht erreichbar – Schneehöhen sind Modellwerte.');
+    const when = new Date(result.generatedAt).toLocaleString('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+    $('meta').textContent = `ab ${resortsCfg.origin.name.replace('München, ', '')} · ${result.days[0]?.ranking.length ?? 0} Gebiete · Stand ${when}`;
+    if (demo) banner('Demo-Modus: erfundene Daten. <a href="./">Echte Daten laden</a>');
+    else if (state.staleError) banner(`Aktuelle Daten nicht abrufbar (${esc(state.staleError)}). Du siehst den letzten Stand.`);
+    else if (!result.stationsAvailable) banner('Messstationen gerade nicht erreichbar – Schneehöhen sind Modellwerte.');
+    else banner(null);
   } catch (err) {
     console.error(err);
     $('meta').textContent = 'ab München';
-    showBanner(`Daten konnten nicht geladen werden (${esc(err.message)}).<br><button id="retry">Nochmal versuchen</button> <button id="demoBtn">Demo-Daten zeigen</button>`);
+    banner(`Daten konnten nicht geladen werden (${esc(err.message)}).<div class="banner-actions"><button id="retry">Nochmal versuchen</button><button id="demoBtn">Demo-Daten</button></div>`);
     $('retry').onclick = () => run(false, true);
     $('demoBtn').onclick = () => run(true);
   }
 }
 
-/** Ergebnis der Vorwoche aus history/ (vom Freitags-Job gespeichert). */
 async function loadTrend(result) {
   try {
     const sat = result.days.find((d) => d.key === 'sa')?.date;
-    const index = await loadJson('history/index.json');
-    const entry = findPreviousEntry(index, sat);
-    if (!entry) return null;
-    return compareWithPrevious(result, await loadJson(`history/${entry.file}`));
+    const entry = findPreviousEntry(await loadJson('history/index.json'), sat);
+    return entry ? compareWithPrevious(result, await loadJson(`history/${entry.file}`)) : null;
   } catch {
-    return null; // noch keine Historie – kein Problem
+    return null; // noch keine Historie
   }
 }
 
-function showBanner(html) {
-  $('banner').innerHTML = html;
-  $('banner').hidden = false;
+function banner(html) {
+  $('banner').hidden = !html;
+  if (html) $('banner').innerHTML = html;
 }
+
+// ---------- Zeichnen -------------------------------------------------
+
+const dayByKey = (k) => state.result.days.find((d) => d.key === k) ?? state.result.days[0];
 
 function render() {
   const { days } = state.result;
+  const sel = state.selected;
 
-  // Oben: Empfehlung pro Tag
-  $('hero').innerHTML = days.map(heroHtml).join('');
-
-  // Tabs Sa/So
-  $('dayTabs').innerHTML = days.map((d) =>
-    `<button role="tab" data-day="${d.key}" aria-selected="${d.key === state.activeDay}">${d.label.slice(0, 2)}</button>`
+  $('hero').innerHTML = days.map((d) =>
+    heroCard(d, state.trend?.[d.key]?.winner, isDesktop() && sel?.type === 'resort' && sel.day === d.key && sel.id === d.ranking[0]?.resortId),
   ).join('');
-  $('dayTabs').querySelectorAll('button').forEach((b) => {
-    b.onclick = () => { state.activeDay = b.dataset.day; render(); };
-  });
 
-  // Ranking (erst die besten, Rest per Knopf)
-  const day = days.find((d) => d.key === state.activeDay) ?? days[0];
+  renderTabs();
+  renderList();
+  document.querySelectorAll('[data-page]').forEach((b) => b.classList.toggle('selected', isDesktop() && sel?.type === b.dataset.page));
+  if (isDesktop()) renderPane();
+}
+
+function renderTabs() {
+  const tabs = $('dayTabs');
+  tabs.querySelectorAll('button').forEach((b) => b.remove());
+  for (const d of state.result.days) {
+    const b = document.createElement('button');
+    b.setAttribute('role', 'tab');
+    b.dataset.day = d.key;
+    b.textContent = d.label.split(',')[0];
+    b.setAttribute('aria-selected', String(d.key === state.activeDay));
+    b.onclick = () => setDay(d.key);
+    tabs.append(b);
+  }
+  moveSegThumb(false);
+}
+
+// Markierung des Umschalters gleitet mit einer Feder zum aktiven Tag
+const segX = createSpringValue(0, (v) => { $('segThumb').style.transform = `translateX(${v}px)`; });
+function moveSegThumb(animate = true) {
+  const active = $('dayTabs').querySelector('[aria-selected="true"]');
+  if (!active) return;
+  $('segThumb').style.width = `${active.offsetWidth}px`;
+  const x = active.offsetLeft - 3;
+  if (animate) segX.to(x, { response: 0.3 }); else segX.set(x);
+}
+
+function renderList() {
+  const day = dayByKey(state.activeDay);
   const list = state.showAll ? day.ranking : day.ranking.slice(0, SHOW_FIRST);
-  $('list').innerHTML = list.map((e, i) => rowHtml(e, i, state.trend?.[day.key]?.byResort?.[e.resortId])).join('');
+  const sel = state.selected;
+  $('list').innerHTML = list.map((e, i) =>
+    rankRow(e, i, state.trend?.[day.key]?.byResort?.[e.resortId], isDesktop() && sel?.type === 'resort' && sel.id === e.resortId && sel.day === day.key),
+  ).join('');
   const more = $('more');
   more.hidden = day.ranking.length <= SHOW_FIRST;
   more.textContent = state.showAll ? 'Weniger anzeigen' : `Alle ${day.ranking.length} Gebiete anzeigen`;
-  more.onclick = () => { state.showAll = !state.showAll; render(); };
-
-  $('explain').innerHTML = explainHtml(state.weightsCfg);
 }
 
-function heroHtml(d) {
-  const best = d.ranking[0];
-  if (!best) return `<article class="pick empty"><div class="day">${esc(d.label)}</div><div class="name">Keine Daten</div></article>`;
-  const second = d.ranking[1];
-  const lead = d.lead?.length && second
-    ? `<div class="lead">${second.score === best.score ? 'Gleichauf mit' : 'Vor'} ${esc(second.name)} (${second.score}), stärker bei ${d.lead.map((l) => `${l.label} +${l.diff}`).join(', ')}</div>`
-    : '';
-  const prev = state.trend?.[d.key]?.winner;
-  const chips = [
-    best.resort.info?.dayPassEur && `Tageskarte ca. ${best.resort.info.dayPassEur} €`,
-    !passValid(best.resort) && 'ohne Snowcard',
-    best.avalanche && `Lawine ${best.avalanche.level} – ${best.avalanche.name}`,
-    prev && `Vorwoche: ${prev.name} (${prev.score})`,
-  ].filter(Boolean).map((c) => `<span class="chip">${esc(c)}</span>`).join('');
-  return `<article class="pick">
-    <div class="day">${esc(d.label)}</div>
-    <div class="name">${esc(best.name)}</div>
-    <div class="why">${best.reasons.map(esc).join(' · ')}</div>
-    ${lead}
-    ${chips ? `<div class="chips">${chips}</div>` : ''}
-    <div class="score" aria-label="Score ${best.score}">${best.score}</div>
-  </article>`;
-}
-
-function rowHtml(e, i, trend) {
-  const s = e.summit;
-  const v = e.valley;
-  const info = e.resort.info ?? {};
-  const depth = effectiveSnowDepth(s, e.measured);
-  const facts = [
-    `Neuschnee ${fmt(s.freshSnowCm, ' cm')}`,
-    `Schnee ${fmt(depth.cm, ' cm')}`,
-    `Sonne ${fmt(s.sunHours, ' h').replace('.', ',')}`,
-    `Wind ${fmt(s.windMax, ' km/h')}`,
-    fmtDuration(e.resort.travelMinutes),
-  ].join(' · ');
-  const meta = [
-    info.pisteKm && `${info.pisteKm} km Piste`,
-    info.lifts && `${info.lifts} Lifte`,
-    info.dayPassEur && `ca. ${info.dayPassEur} €`,
-    passValid(e.resort) ? 'Snowcard ✓' : 'keine Snowcard',
-    e.avalanche && `Lawine ${e.avalanche.level}`,
-  ].filter(Boolean).join(' · ');
-  const trendHtml = trend
-    ? `<span class="trend ${trend.delta > 0 ? 'up' : trend.delta < 0 ? 'down' : ''}" title="Vorwoche: ${trend.prev}">${trend.delta > 0 ? '▲' : trend.delta < 0 ? '▼' : '='}${trend.delta ? Math.abs(trend.delta) : ''}</span>`
-    : '';
-
-  const points = Object.entries(e.points).map(([k, p]) => {
-    const pct = p.max ? Math.round((p.got / p.max) * 100) : 0;
-    return `<span>${PART_LABELS[k] ?? k}</span><span class="pbar"><i style="width:${pct}%"></i></span><span class="pv">${num(Math.round(p.got))} / ${num(Math.round(p.max))}</span>`;
-  }).join('');
-  const penalty = e.penalty ? `<span>Abzug ohne Snowcard</span><span></span><span class="pv">−${e.penalty}</span>` : '';
-
-  return `<li><details>
-    <summary>
-      <span class="rname">${i + 1}. ${esc(e.name)}</span>
-      <span class="rscore">${trendHtml}${e.score}</span>
-      <span class="bar"><i style="width:${e.score}%"></i></span>
-      <span class="facts">${facts}</span>
-      <span class="facts meta">${esc(meta)}</span>
-    </summary>
-    <div class="detail">
-      <p class="why">${e.reasons.map(esc).join(' · ')}</p>
-      <h3>Punkte (Summe = Score)</h3>
-      <div class="parts">${points}${penalty}</div>
-      <h3>Wetter &amp; Schnee</h3>
-      <table>
-        <tr><th></th><th class="col">Berg<br><small>${e.resort.summit.elevation} m</small></th><th class="col">Tal<br><small>${e.resort.valley.elevation} m</small></th></tr>
-        <tr><th>Temperatur Ø</th><td>${fmt(s.tempAvg, ' °C')}</td><td>${fmt(v.tempAvg, ' °C')}</td></tr>
-        <tr><th>Schneehöhe gemessen</th><td>${stationCell(e.measured?.summit)}</td><td>${stationCell(e.measured?.valley)}</td></tr>
-        <tr><th>Schneehöhe Modell</th><td>${fmt(s.snowDepthCm, ' cm')}</td><td>${fmt(v.snowDepthCm, ' cm')}</td></tr>
-        <tr><th>Neuschnee 24 h</th><td>${fmt(s.freshSnowCm, ' cm')}</td><td>${fmt(v.freshSnowCm, ' cm')}</td></tr>
-        <tr><th>Sonne (Skizeit)</th><td>${fmt(s.sunHours, ' h')}</td><td>${fmt(v.sunHours, ' h')}</td></tr>
-        <tr><th>Wind/Böen km/h</th><td>${fmt(s.windMax, '')}/${fmt(s.gustMax, '')}</td><td>${fmt(v.windMax, '')}/${fmt(v.gustMax, '')}</td></tr>
-        <tr><th>Bewölkung Ø</th><td>${fmt(s.cloudAvg, ' %')}</td><td>${fmt(v.cloudAvg, ' %')}</td></tr>
-      </table>
-      ${avalancheHtml(e.avalanche, e.resort)}
-      <h3>Gebiet</h3>
-      <table>
-        <tr><th>Höhenlage</th><td>${e.resort.valley.elevation} – ${e.resort.summit.elevation} m</td></tr>
-        <tr><th>Pisten / Lifte</th><td>${fmt(info.pisteKm, ' km')} / ${fmt(info.lifts, '')}</td></tr>
-        <tr><th>Tageskarte*</th><td>${info.dayPassEur ? `ca. ${info.dayPassEur} €` : '–'}</td></tr>
-        <tr><th>Anfahrt</th><td>ca. ${fmtDuration(e.resort.travelMinutes)}</td></tr>
-        <tr><th>Snowcard Tirol</th><td>${passValid(e.resort) ? 'gilt' : 'gilt nicht'}</td></tr>
-        ${trend ? `<tr><th>Score Vorwoche</th><td>${trend.prev}</td></tr>` : ''}
-      </table>
-      <p>${[
-        e.resort.liftStatusUrl && `<a href="${esc(e.resort.liftStatusUrl)}" target="_blank" rel="noopener">Lifte &amp; Pisten (offizielle Seite) →</a>`,
-        e.resort.bergfexUrl && `<a href="${esc(e.resort.bergfexUrl)}" target="_blank" rel="noopener">Bergfex →</a>`,
-      ].filter(Boolean).join(' · ')}</p>
-      ${stationNote(e.measured)}
-      <p class="note">* Pisten, Lifte und Preise sind Richtwerte ohne Gewähr.</p>
-    </div>
-  </details></li>`;
-}
-
-function avalancheHtml(a, resort) {
-  if (!a) {
-    return resort.avalancheRegion === null
-      ? '<p class="note">Lawinenwarnstufe: nicht von lawinen.report abgedeckt (siehe Lawinenwarndienst Bayern).</p>'
-      : '';
+function contentFor(sel) {
+  if (sel?.type === 'explain') return explain(state.weightsCfg);
+  if (sel?.type === 'sources') return sources(state.resortsCfg.resorts);
+  if (sel?.type === 'resort') {
+    const day = dayByKey(sel.day);
+    const e = day.ranking.find((x) => x.resortId === sel.id);
+    if (e) return detail(e, day, state.trend?.[day.key]?.byResort?.[e.resortId]);
   }
-  const split = a.below !== null && a.above !== null && a.below !== a.above
-    ? ` (unter ${esc(a.bound)}: ${a.below}, darüber: ${a.above})` : '';
-  const until = a.validUntil
-    ? ` · gültig bis ${new Date(a.validUntil).toLocaleString('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' })}` : '';
-  return `<h3>Lawinenwarnstufe</h3>
-    <p><span class="aval">${a.level}</span> ${esc(a.name)}${split}${until}<br>
-    <small>Aktueller Lagebericht, nicht für das Wochenende. Für Pisten meist unkritisch, wichtig abseits.
-    <a href="https://lawinen.report" target="_blank" rel="noopener">lawinen.report →</a></small></p>`;
+  return '<div class="pane-empty">Gebiet links auswählen</div>';
 }
 
-function stationCell(m) {
-  if (!m) return '–';
-  const change = m.change24hCm ? ` <small>(${m.change24hCm > 0 ? '+' : ''}${m.change24hCm})</small>` : '';
-  return `${m.snowDepthCm} cm${change}`;
+function renderPane() {
+  const pane = $('pane');
+  pane.innerHTML = contentFor(state.selected);
+  pane.scrollTop = 0;
 }
 
-function stationNote(measured) {
-  const list = [measured?.summit, measured?.valley].filter(Boolean);
-  if (!list.length) return '';
-  const when = new Date(list[0].measuredAt).toLocaleString('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
-  return `<p class="note">Messstation: ${list.map((m) => `${esc(m.name)} (${m.elevation} m)`).join(', ')} · Stand ${when}. In Klammern: Änderung 24 h.</p>`;
+// ---------- Aktionen -------------------------------------------------
+
+function setDay(key) {
+  if (key === state.activeDay) return;
+  state.activeDay = key;
+  $('dayTabs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.day === key)));
+  moveSegThumb(true);
+  renderList();
+  if (isDesktop() && state.selected?.type === 'resort') {
+    state.selected = { ...state.selected, day: key };
+    renderPane();
+  }
 }
 
-/** Erklärung des Scores – liest die Werte live aus config/weights.json. */
-function explainHtml(cfg) {
-  if (!cfg) return '';
-  const w = cfg.weights;
-  const t = cfg.thresholds;
-  const total = Object.values(w).reduce((s, v) => s + v, 0) || 1;
-  const pts = (k) => Math.round((100 * w[k]) / total);
-  return `<details class="explain-box">
-    <summary>So entsteht der Score</summary>
-    <div class="detail">
-      <p>Jedes Gebiet bekommt pro Tag bis zu 100 Punkte. Die Punkte verteilen sich so
-      (anpassbar in <code>config/weights.json</code>):</p>
-      <table>
-        <tr><th>Wetter</th><td>${pts('weather')} P.</td></tr>
-        <tr><th>Neuschnee</th><td>${pts('freshSnow')} P.</td></tr>
-        <tr><th>Schneehöhe</th><td>${pts('snowDepth')} P.</td></tr>
-        <tr><th>Anfahrt</th><td>${pts('travel')} P.</td></tr>
-        <tr><th>Snowcard gültig</th><td>${pts('pass')} P.</td></tr>
-      </table>
-      <ul>
-        <li><b>Wetter:</b> Sonnenstunden am Berg zwischen ${t.skiHours.from} und ${t.skiHours.to} Uhr
-          (volle Punkte ab ${t.sunHoursFull} h) zählen 60 %, wenig Wind 40 %
-          (voll bis ${t.windCalmKmh} km/h, null ab ${t.windBadKmh} km/h oder Böen ab ${t.gustBadKmh} km/h).
-          Unter ${t.coldBadC + 8} °C gibt es bis zu 20 % Abzug.</li>
-        <li><b>Neuschnee:</b> Schneefall der 24 h vor Liftbeginn am Berg, volle Punkte ab ${t.freshSnowFullCm} cm.</li>
-        <li><b>Schneehöhe:</b> gemessener Wert der Messstation am Berg (sonst Modellwert),
-          null Punkte bis ${t.snowDepthMinCm} cm, voll ab ${t.snowDepthFullCm} cm.</li>
-        <li><b>Anfahrt:</b> voll bis ${fmtDuration(t.travelBestMin)}, null ab ${fmtDuration(t.travelWorstMin)}.</li>
-        <li><b>Snowcard:</b> gilt sie nicht, fehlen diese Punkte und es gibt zusätzlich −${cfg.passInvalidPenalty}.</li>
-      </ul>
-      <p>Lawinenwarnstufe, Preise und Pistenkilometer fließen <b>nicht</b> in den Score ein – sie stehen nur zur Info da.</p>
-    </div>
-  </details>`;
+function open(sel) {
+  if (isDesktop()) {
+    state.selected = sel;
+    render();
+  } else {
+    sheet.open(contentFor(sel));
+  }
 }
 
-const demo = new URLSearchParams(location.search).has('demo');
-run(demo);
+const sheet = createSheet({
+  sheet: $('sheet'), body: $('sheetBody'), head: $('sheetHead'),
+  scrim: $('scrim'), app: $('app'), closeBtn: $('sheetClose'),
+});
+
+const swipe = daySwipe({
+  el: $('list'),
+  canGo: (dir) => {
+    if (isDesktop() || !state.result) return false;
+    const i = state.result.days.findIndex((d) => d.key === state.activeDay);
+    return Boolean(state.result.days[i + dir]);
+  },
+  go: (dir) => {
+    const i = state.result.days.findIndex((d) => d.key === state.activeDay);
+    setDay(state.result.days[i + dir].key);
+  },
+});
+
+// Ein Klick-Handler für alles (Zeilen, Karten, Menü)
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-resort], [data-page], #more');
+  if (!t || swipe.justSwiped) return;
+  if (t.id === 'more') { state.showAll = !state.showAll; renderList(); return; }
+  if (t.dataset.page) { open({ type: t.dataset.page }); return; }
+  const day = t.dataset.day ?? state.activeDay;
+  if (t.dataset.day && t.dataset.day !== state.activeDay && isDesktop()) setDay(t.dataset.day);
+  open({ type: 'resort', id: t.dataset.resort, day });
+});
+
+// Zeilen reagieren schon beim Berühren (iOS braucht dafür einen touchstart-Listener)
+document.addEventListener('touchstart', () => {}, { passive: true });
+
+pullToRefresh({
+  content: $('content'),
+  indicator: $('ptr'),
+  enabled: () => !isDesktop() && !sheet.isOpen,
+  onRefresh: () => run(state.demo, true),
+});
+
+// Großer Titel → kleine Titelleiste beim Scrollen (iPhone)
+new IntersectionObserver(([entry]) => {
+  document.body.classList.toggle('scrolled', !entry.isIntersecting);
+}, { rootMargin: '-44px 0px 0px 0px' }).observe($('title'));
+
+// Wechsel zwischen iPhone- und Mac-Layout (Fenstergröße)
+desktopQuery.addEventListener('change', () => {
+  if (isDesktop() && sheet.isOpen) sheet.close();
+  if (state.result) render();
+});
+window.addEventListener('resize', () => moveSegThumb(false));
+
+// Offline-Fähigkeit
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+run(new URLSearchParams(location.search).has('demo'));

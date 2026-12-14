@@ -16,7 +16,9 @@ ohne Internet oder wenn das Open-Meteo-Tageslimit erreicht ist.
 ## Aufbau
 
 ```
-index.html, styles.css     Oberfläche (mobile-first, eine Akzentfarbe)
+index.html, styles.css     Oberfläche im iOS-/macOS-Stil (eine Akzentfarbe, hell/dunkel)
+manifest.webmanifest, sw.js  Web-App fürs iPhone: Vollbild, Icon, offline
+assets/icons/              App-Icons · assets/photos/  Fotos der Gebiete (Wikimedia Commons)
 config/resorts.json        Skigebiete: Koordinaten Tal/Gipfel, Höhe, Anfahrt, Snowcard
 config/weights.json        Gewichtungen + Schwellenwerte des Scores
 src/core/                  Logik ohne Oberfläche – läuft im Browser UND in Node
@@ -31,7 +33,11 @@ src/core/                  Logik ohne Oberfläche – läuft im Browser UND in N
 scripts/notify.js          Freitags-Job: berechnen, per ntfy senden, speichern
 .github/workflows/         GitHub Action, die notify.js freitags startet
 history/                   Gespeicherte Empfehlungen (schreibt der Job selbst)
-src/ui/app.js              Zeichnet die Empfehlung ins HTML
+src/ui/app.js              Steuerung: Daten laden, Zustand, iPhone- oder Mac-Layout
+src/ui/views.js            HTML-Bausteine (Karten, Zeilen, Detailansicht, Erklärung)
+src/ui/sheet.js            Bottom Sheet mit Wisch-Gesten (iPhone)
+src/ui/gestures.js         Ziehen zum Aktualisieren, Wischen zwischen Sa/So
+src/ui/spring.js           Feder-Animation nach Apple (Dämpfung + Reaktionszeit)
 src/dev/demo-data.js       Erfundene Wetterdaten im Open-Meteo-Format
 test/                      Tests (node --test)
 ```
@@ -68,6 +74,32 @@ Jedes Kriterium wird auf 0…1 abgebildet (linear zwischen den Schwellen in
 
 Wetter = 60 % Sonne + 40 % Wind (Böen zählen mit), sehr starke Kälte zieht
 bis zu 20 % ab.
+
+## Bedienung & Aufbau der Oberfläche
+
+**iPhone** (als App vom Homescreen: Safari → Teilen → „Zum Home-Bildschirm“)
+- Großer Titel, der beim Scrollen in eine durchscheinende Titelleiste übergeht.
+- Oben die Empfehlungen für Sa und So als Foto-Karten (seitlich wischbar).
+- Ranking als gruppierte Liste. Tippen öffnet die Details als **Sheet**:
+  folgt dem Finger, lässt sich mit Schwung nach unten wegwischen, jederzeit
+  wieder greifen; am oberen Rand federt es (Gummiband).
+- Über die Liste nach links/rechts wischen wechselt zwischen Sa und So.
+- Ganz oben herunterziehen lädt neue Daten.
+- Offline: Die App startet auch ohne Netz und zeigt den letzten Stand.
+
+**Mac / großer Bildschirm** (ab 900 px Breite): Seitenleiste mit
+Empfehlungen und Ranking links, Details rechts – wie in macOS-Apps.
+
+**Bewegung:** Alle Animationen sind Federn (`src/ui/spring.js`) mit Apples
+Parametern *damping* (1 = ohne Nachfedern) und *response* (Sekunden).
+Nachfedern gibt es nur nach einem schnellen Wisch. Ist am Gerät
+„Bewegung reduzieren“ an, entfallen die Federwege; bei „Transparenz
+reduzieren“ werden Glas-Flächen deckend.
+
+**Fotos:** frei lizenziert von Wikimedia Commons, Fotograf und Lizenz stehen
+in `resorts.json` → `photo` und in der App unter „Datenquellen & Fotos“.
+Für Ehrwald und St. Johann gab es kein passendes Winterfoto – dort steht eine
+gezeichnete Bergsilhouette.
 
 ## Selbst anpassen
 

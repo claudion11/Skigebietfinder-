@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Skigebiete. Koordinaten sind Näherungswerte (~1 km reicht, die Höhe wird separat übergeben). travelMinutes = Richtwert ab Schwabing Nord, Samstagmorgen. snowcardTirol = nach bestem Wissen, bitte prüfen. snowStations = Messstationen des LWD Tirol (exakter Name, null = keine passende, dann Modellwert). avalancheRegion = Mikroregion von lawinen.report (null = nicht abgedeckt, z. B. Bayern). info = Richtwerte (Pistenkilometer, Lifte, Tageskarte Erwachsene Hauptsaison in €) ohne Gewähr. \"enabled\": false blendet ein Gebiet aus.",
+  "_hinweis": "Skigebiete. Koordinaten sind Näherungswerte (~1 km reicht, die Höhe wird separat übergeben). travelMinutes = Richtwert ab Schwabing Nord, Samstagmorgen. snowcardTirol = nach bestem Wissen, bitte prüfen. snowStations = Messstationen des LWD Tirol (exakter Name, null = keine passende, dann Modellwert). avalancheRegion = Mikroregion von lawinen.report (null = nicht abgedeckt, z. B. Bayern). info = Richtwerte (Pistenkilometer, Lifte, Tageskarte Erwachsene Hauptsaison in €) ohne Gewähr. \"enabled\": false blendet ein Gebiet aus. photo = Foto von Wikimedia Commons mit Fotograf und Lizenz (Pflichtangabe!), null = kein Foto.",
   "origin": {
     "name": "München, Schwabing Nord",
     "lat": 48.1795,
@@ -39,7 +39,15 @@
         "dayPassEur": 72
       },
       "liftStatusUrl": "https://www.skiwelt.at",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/skiwelt.jpg",
+        "thumb": "assets/photos/skiwelt-thumb.jpg",
+        "artist": "Wdwdbot",
+        "license": "CC BY-SA 3.0 de",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Hohe_Salve-Suedpiste.JPG"
+      }
     },
     {
       "id": "kitzbuehel",
@@ -69,7 +77,15 @@
         "dayPassEur": 82
       },
       "liftStatusUrl": "https://www.kitzski.at",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/kitzbuehel.jpg",
+        "thumb": "assets/photos/kitzbuehel-thumb.jpg",
+        "artist": "Jan Sobotka",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hahnenkamm_202512_03.jpg"
+      }
     },
     {
       "id": "alpbachtal",
@@ -99,7 +115,15 @@
         "dayPassEur": 67
       },
       "liftStatusUrl": "https://www.skijuwel.com",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/alpbachtal.jpg",
+        "thumb": "assets/photos/alpbachtal-thumb.jpg",
+        "artist": "Hecki (de.wikipedia)",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Wiedersberger_Horn_0278.jpg"
+      }
     },
     {
       "id": "hintertux",
@@ -130,7 +154,15 @@
       },
       "liftStatusUrl": "https://www.hintertuxergletscher.at",
       "bergfexUrl": null,
-      "_snowStationsHinweis": "Keine Station auf dem Gletscher (Tuxerjoch 2380 m liegt viel tiefer) – Gipfel nutzt den Modellwert."
+      "_snowStationsHinweis": "Keine Station auf dem Gletscher (Tuxerjoch 2380 m liegt viel tiefer) – Gipfel nutzt den Modellwert.",
+      "photo": {
+        "file": "assets/photos/hintertux.jpg",
+        "thumb": "assets/photos/hintertux-thumb.jpg",
+        "artist": "Linie29",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hintertuxer_Gletscher_Piste_5_Riepensattel.jpg"
+      }
     },
     {
       "id": "arlberg",
@@ -160,7 +192,15 @@
         "dayPassEur": 80
       },
       "liftStatusUrl": "https://www.skiarlberg.at",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/arlberg.jpg",
+        "thumb": "assets/photos/arlberg-thumb.jpg",
+        "artist": "Gemeinde St. Anton am Arlberg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Freeriderin_mit_Blick_nach_St._Christoph_am_Arlberg.jpg"
+      }
     },
     {
       "id": "zillertalarena",
@@ -190,7 +230,15 @@
         "dayPassEur": 72
       },
       "liftStatusUrl": "https://www.zillertalarena.com",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/zillertalarena.jpg",
+        "thumb": "assets/photos/zillertalarena-thumb.jpg",
+        "artist": "Sebastiaan Broekhoven",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Snow-covered_ski_slopes_and_chairlifts_in_the_Zillertal_Arena_-_panoramic_view_-_near_Gerlos,_Austria.jpg"
+      }
     },
     {
       "id": "mayrhofen",
@@ -220,7 +268,15 @@
         "dayPassEur": 72
       },
       "liftStatusUrl": "https://www.mayrhofner-bergbahnen.com",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/mayrhofen.jpg",
+        "thumb": "assets/photos/mayrhofen-thumb.jpg",
+        "artist": "Klamann",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wanglspitze-Ostseite.jpg"
+      }
     },
     {
       "id": "hochzillertal",
@@ -250,7 +306,15 @@
         "dayPassEur": 68
       },
       "liftStatusUrl": "https://www.ski-optimal.at",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/hochzillertal.jpg",
+        "thumb": "assets/photos/hochzillertal-thumb.jpg",
+        "artist": "SDKmac",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hochf%C3%BCgen-Hochzillertal_%E2%80%93_Tux_Alps_%E2%80%93_Januar_2025.jpg"
+      }
     },
     {
       "id": "stubai",
@@ -280,7 +344,15 @@
         "dayPassEur": 70
       },
       "liftStatusUrl": "https://www.stubaier-gletscher.com",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/stubai.jpg",
+        "thumb": "assets/photos/stubai-thumb.jpg",
+        "artist": "Jörg Angeli joerga",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Stubaier_Gletscher,_Neustift_im_Stubaital,_Austria_(Unsplash).jpg"
+      }
     },
     {
       "id": "soelden",
@@ -310,7 +382,15 @@
         "dayPassEur": 78
       },
       "liftStatusUrl": "https://www.soelden.com",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/soelden.jpg",
+        "thumb": "assets/photos/soelden-thumb.jpg",
+        "artist": "kallu from Helsinki",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:S%C3%B6lden_(425492955).jpg"
+      }
     },
     {
       "id": "obergurgl",
@@ -340,7 +420,15 @@
         "dayPassEur": 72
       },
       "liftStatusUrl": "https://www.obergurgl.com",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/obergurgl.jpg",
+        "thumb": "assets/photos/obergurgl-thumb.jpg",
+        "artist": "Jan Czeczotka",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Chairlift_in_Ski_Area_Obergurgl-Hochgurgl_in_Tirol.jpg"
+      }
     },
     {
       "id": "axamerlizum",
@@ -370,7 +458,15 @@
         "dayPassEur": 55
       },
       "liftStatusUrl": "https://www.axamer-lizum.at",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/axamerlizum.jpg",
+        "thumb": "assets/photos/axamerlizum-thumb.jpg",
+        "artist": "nevstokes",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Axamer_Lizum_(3173884902).jpg"
+      }
     },
     {
       "id": "seefeld",
@@ -400,7 +496,15 @@
         "dayPassEur": 50
       },
       "liftStatusUrl": "https://www.rosshuette.at",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/seefeld.jpg",
+        "thumb": "assets/photos/seefeld-thumb.jpg",
+        "artist": "Stefano Vigorelli",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:From_Rossh%C3%BCtte,_Seefeld_in_Tirol_A.jpg"
+      }
     },
     {
       "id": "ehrwald",
@@ -430,7 +534,8 @@
         "dayPassEur": 50
       },
       "liftStatusUrl": "https://www.ehrwalder-almbahn.at",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": null
     },
     {
       "id": "stjohann",
@@ -460,7 +565,8 @@
         "dayPassEur": 58
       },
       "liftStatusUrl": "https://www.bergbahnen-stjohann.at",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": null
     },
     {
       "id": "steinplatte",
@@ -490,7 +596,15 @@
         "dayPassEur": 58
       },
       "liftStatusUrl": "https://www.steinplatte.tirol",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/steinplatte.jpg",
+        "thumb": "assets/photos/steinplatte-thumb.jpg",
+        "artist": "HellasX",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Waidringer_Steinplatte_Skiresort.jpg"
+      }
     },
     {
       "id": "serfaus",
@@ -520,7 +634,15 @@
         "dayPassEur": 74
       },
       "liftStatusUrl": "https://www.serfaus-fiss-ladis.at",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/serfaus.jpg",
+        "thumb": "assets/photos/serfaus-thumb.jpg",
+        "artist": "Constantin0907",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Serfaus,_Skigebiet_Masner.jpg"
+      }
     },
     {
       "id": "kuehtai",
@@ -550,7 +672,15 @@
         "dayPassEur": 55
       },
       "liftStatusUrl": "https://www.kuehtai.info",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/kuehtai.jpg",
+        "thumb": "assets/photos/kuehtai-thumb.jpg",
+        "artist": "Lindsey Nicholson",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:K%C3%BChtai_(5323473586).jpg"
+      }
     },
     {
       "id": "pitztal",
@@ -580,7 +710,15 @@
         "dayPassEur": 65
       },
       "liftStatusUrl": "https://www.pitztaler-gletscher.at",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/pitztal.jpg",
+        "thumb": "assets/photos/pitztal-thumb.jpg",
+        "artist": "Pittigrilli",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wildspitze_seen_from_Hinterer_Brunnkogel,_with_visible_ascent_track_of_ski_mountaineer.jpg"
+      }
     },
     {
       "id": "garmisch",
@@ -610,7 +748,15 @@
         "dayPassEur": 58
       },
       "liftStatusUrl": "https://zugspitze.de",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/garmisch.jpg",
+        "thumb": "assets/photos/garmisch-thumb.jpg",
+        "artist": "Bernd Brägelmann from Cologne, Germany",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Snowy_mountains_in_Kandahar.jpg"
+      }
     },
     {
       "id": "sudelfeld",
@@ -640,7 +786,15 @@
         "dayPassEur": 50
       },
       "liftStatusUrl": "https://www.sudelfeld.de",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/sudelfeld.jpg",
+        "thumb": "assets/photos/sudelfeld-thumb.jpg",
+        "artist": "User:Mattes",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Berghotel.Sudelfeld.JPG"
+      }
     },
     {
       "id": "spitzingsee",
@@ -670,7 +824,15 @@
         "dayPassEur": 45
       },
       "liftStatusUrl": "https://www.alpenplus.de",
-      "bergfexUrl": null
+      "bergfexUrl": null,
+      "photo": {
+        "file": "assets/photos/spitzingsee.jpg",
+        "thumb": "assets/photos/spitzingsee-thumb.jpg",
+        "artist": "Bbb",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Spitzing_Stuempfling.jpg"
+      }
     }
   ]
 }

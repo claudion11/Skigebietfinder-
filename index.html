@@ -3,38 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b6bcb">
   <title>Wochenend-Skigebiet-Finder</title>
+  <meta name="description" content="Welches Skigebiet am Wochenende? Wetter, Schnee und Score ab München.">
+  <!-- Als App vom Homescreen: Vollbild, eigenes Icon, passende Statusleiste -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Skifinder">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="top">
-    <h1>Wochenend-Skigebiet-Finder</h1>
-    <p class="sub" id="meta">ab München · lädt …</p>
-  </header>
+  <div id="app">
+    <!-- Kleine Titelleiste, erscheint beim Scrollen (iPhone) -->
+    <header class="navbar" aria-hidden="true"><span>Ski-Wochenende</span></header>
+    <div id="ptr" class="ptr" aria-hidden="true"></div>
 
-  <main>
-    <div id="banner" hidden></div>
-    <section id="hero" class="hero" aria-label="Empfehlungen"></section>
+    <div id="content" class="layout">
+      <!-- iPhone: die ganze Seite · Mac: linke Seitenleiste -->
+      <aside id="sidebar" class="sidebar">
+        <div class="large-title">
+          <h1 id="title">Ski-Wochenende</h1>
+          <p id="meta" class="meta">ab München · lädt …</p>
+        </div>
+        <div id="banner" class="banner" hidden></div>
 
-    <section class="ranking" aria-label="Ranking">
-      <div class="ranking-head">
-        <h2>Ranking</h2>
-        <div class="seg" role="tablist" id="dayTabs"></div>
-      </div>
-      <ol id="list" class="list"></ol>
-      <button id="more" class="more" hidden></button>
-    </section>
+        <section id="hero" class="hero" aria-label="Empfehlungen"></section>
 
-    <section id="explain" aria-label="Erklärung"></section>
-  </main>
+        <div class="list-head">
+          <h2>Ranking</h2>
+          <div class="seg" id="dayTabs" role="tablist" aria-label="Tag">
+            <span class="seg-thumb" id="segThumb"></span>
+          </div>
+        </div>
+        <ol id="list" class="group list" aria-label="Ranking"></ol>
+        <button id="more" class="group more" hidden></button>
 
-  <footer class="foot">
-    Wetter: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) ·
-    Schneehöhe gemessen: <a href="https://lawinen.report/weather/stations" rel="noopener">Land Tirol – Lawinenwarndienst</a> (CC BY 4.0) ·
-    Lawinen: <a href="https://lawinen.report" rel="noopener">lawinen.report</a> (CC BY 4.0) ·
-    <a href="?demo">Demo-Daten</a>
-  </footer>
+        <div class="group menu">
+          <button class="row plain" data-page="explain"><span class="row-text"><span class="row-title">So entsteht der Score</span></span></button>
+          <button class="row plain" data-page="sources"><span class="row-text"><span class="row-title">Datenquellen &amp; Fotos</span></span></button>
+        </div>
+        <p class="fineprint">Wetter: Open-Meteo · Schnee: Land Tirol · Lawinen: lawinen.report · alle CC BY 4.0</p>
+      </aside>
+
+      <!-- Mac: rechte Detailspalte -->
+      <main id="pane" class="pane" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- iPhone: Details als Sheet von unten -->
+  <div id="scrim" class="scrim" hidden></div>
+  <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="Details" hidden>
+    <div class="sheet-head" id="sheetHead">
+      <span class="grabber" aria-hidden="true"></span>
+      <button id="sheetClose" class="sheet-close">Fertig</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </section>
 
   <script type="module" src="src/ui/app.js"></script>
 </body>
