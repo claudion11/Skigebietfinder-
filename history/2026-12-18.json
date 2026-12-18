@@ -1,0 +1,464 @@
+{
+ "generatedAt": "2026-12-18T20:13:56.090Z",
+ "saturday": "2026-12-19",
+ "days": [
+  {
+   "key": "sa",
+   "date": "2026-12-19",
+   "ranking": [
+    {
+     "resortId": "stjohann",
+     "name": "St. Johann in Tirol",
+     "score": 61,
+     "reasons": [
+      "6 h Sonne",
+      "1:35 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "kitzbuehel",
+     "name": "Kitzbühel",
+     "score": 59,
+     "reasons": [
+      "5 h Sonne",
+      "1:45 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "steinplatte",
+     "name": "Steinplatte Waidring",
+     "score": 54,
+     "reasons": [
+      "6 h Sonne",
+      "wenig Schnee (19 cm am Berg)",
+      "1:35 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "seefeld",
+     "name": "Seefeld (Rosshütte)",
+     "score": 53,
+     "reasons": [
+      "Sonne ab 11 Uhr",
+      "1:25 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "skiwelt",
+     "name": "SkiWelt Wilder Kaiser – Brixental",
+     "score": 52,
+     "reasons": [
+      "4 h Sonne",
+      "wenig Schnee (30 cm am Berg)",
+      "1:20 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "zillertalarena",
+     "name": "Zillertal Arena",
+     "score": 50,
+     "reasons": [
+      "Sonne ab 12 Uhr",
+      "wenig Schnee (45 cm am Berg)",
+      "1:45 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "kuehtai",
+     "name": "Kühtai",
+     "score": 50,
+     "reasons": [
+      "Sonne ab 11 Uhr",
+      "2:00 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "stubai",
+     "name": "Stubaier Gletscher",
+     "score": 45,
+     "reasons": [
+      "5 cm Neuschnee",
+      "Sonne ab 13 Uhr",
+      "Böen bis 93 km/h",
+      "2:15 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "soelden",
+     "name": "Sölden",
+     "score": 43,
+     "reasons": [
+      "Sonne ab 10 Uhr",
+      "Böen bis 86 km/h",
+      "2:45 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "alpbachtal",
+     "name": "Ski Juwel Alpbachtal Wildschönau",
+     "score": 42,
+     "reasons": [
+      "Sonne ab 11 Uhr",
+      "Böen bis 89 km/h",
+      "1:35 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "pitztal",
+     "name": "Pitztaler Gletscher",
+     "score": 41,
+     "reasons": [
+      "etwas Neuschnee (1 cm)",
+      "Sonne ab 12 Uhr",
+      "Böen bis 80 km/h",
+      "2:55 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "serfaus",
+     "name": "Serfaus – Fiss – Ladis",
+     "score": 40,
+     "reasons": [
+      "Sonne ab 14 Uhr",
+      "2:40 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "obergurgl",
+     "name": "Obergurgl – Hochgurgl",
+     "score": 38,
+     "reasons": [
+      "etwas Neuschnee (3 cm)",
+      "Sonne ab 12 Uhr",
+      "3:00 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "ehrwald",
+     "name": "Ehrwalder Alm (Zugspitz Arena)",
+     "score": 37,
+     "reasons": [
+      "kaum Sonne",
+      "wenig Schnee (40 cm am Berg)",
+      "1:30 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "mayrhofen",
+     "name": "Mayrhofen (Penken / Ahorn)",
+     "score": 36,
+     "reasons": [
+      "kaum Sonne",
+      "1:50 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "hochzillertal",
+     "name": "Hochzillertal – Hochfügen",
+     "score": 35,
+     "reasons": [
+      "kaum Sonne",
+      "Wind bis 36 km/h",
+      "1:35 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "hintertux",
+     "name": "Hintertuxer Gletscher",
+     "score": 34,
+     "reasons": [
+      "etwas Neuschnee (2 cm)",
+      "kaum Sonne",
+      "Böen bis 98 km/h",
+      "2:15 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "axamerlizum",
+     "name": "Axamer Lizum",
+     "score": 34,
+     "reasons": [
+      "kaum Sonne",
+      "Böen bis 79 km/h",
+      "1:50 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "arlberg",
+     "name": "Arlberg (St. Anton / Lech)",
+     "score": 21,
+     "reasons": [
+      "Sonne ab 10 Uhr",
+      "2:50 h Anfahrt",
+      "keine Snowcard – Tageskarte nötig"
+     ]
+    },
+    {
+     "resortId": "garmisch",
+     "name": "Garmisch-Classic",
+     "score": 18,
+     "reasons": [
+      "Sonne ab 11 Uhr",
+      "1:15 h Anfahrt",
+      "keine Snowcard – Tageskarte nötig"
+     ]
+    },
+    {
+     "resortId": "sudelfeld",
+     "name": "Sudelfeld",
+     "score": 17,
+     "reasons": [
+      "2 h Sonne",
+      "wenig Schnee (3 cm am Berg)",
+      "1:00 h Anfahrt",
+      "keine Snowcard – Tageskarte nötig"
+     ]
+    },
+    {
+     "resortId": "spitzingsee",
+     "name": "Spitzingsee",
+     "score": 13,
+     "reasons": [
+      "kaum Sonne",
+      "wenig Schnee (3 cm am Berg)",
+      "1:00 h Anfahrt",
+      "keine Snowcard – Tageskarte nötig"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "so",
+   "date": "2026-12-20",
+   "ranking": [
+    {
+     "resortId": "seefeld",
+     "name": "Seefeld (Rosshütte)",
+     "score": 51,
+     "reasons": [
+      "Sonne ab 10 Uhr",
+      "1:25 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "ehrwald",
+     "name": "Ehrwalder Alm (Zugspitz Arena)",
+     "score": 51,
+     "reasons": [
+      "etwas Neuschnee (3 cm)",
+      "Sonne ab 13 Uhr",
+      "wenig Schnee (40 cm am Berg)",
+      "1:30 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "soelden",
+     "name": "Sölden",
+     "score": 50,
+     "reasons": [
+      "5 cm Neuschnee",
+      "Sonne ab 10 Uhr",
+      "Böen bis 74 km/h",
+      "2:45 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "serfaus",
+     "name": "Serfaus – Fiss – Ladis",
+     "score": 49,
+     "reasons": [
+      "7 cm Neuschnee",
+      "kaum Sonne",
+      "2:40 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "kuehtai",
+     "name": "Kühtai",
+     "score": 46,
+     "reasons": [
+      "etwas Neuschnee (1 cm)",
+      "Sonne ab 14 Uhr",
+      "2:00 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "stjohann",
+     "name": "St. Johann in Tirol",
+     "score": 44,
+     "reasons": [
+      "kaum Sonne",
+      "1:35 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "hintertux",
+     "name": "Hintertuxer Gletscher",
+     "score": 41,
+     "reasons": [
+      "8 cm Neuschnee",
+      "kaum Sonne",
+      "Böen bis 98 km/h",
+      "2:15 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "stubai",
+     "name": "Stubaier Gletscher",
+     "score": 41,
+     "reasons": [
+      "9 cm Neuschnee",
+      "kaum Sonne",
+      "Böen bis 105 km/h",
+      "2:15 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "obergurgl",
+     "name": "Obergurgl – Hochgurgl",
+     "score": 41,
+     "reasons": [
+      "11 cm Neuschnee",
+      "kaum Sonne",
+      "3:00 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "pitztal",
+     "name": "Pitztaler Gletscher",
+     "score": 41,
+     "reasons": [
+      "8 cm Neuschnee",
+      "kaum Sonne",
+      "Böen bis 92 km/h",
+      "2:55 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "skiwelt",
+     "name": "SkiWelt Wilder Kaiser – Brixental",
+     "score": 40,
+     "reasons": [
+      "kaum Sonne",
+      "wenig Schnee (30 cm am Berg)",
+      "1:20 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "zillertalarena",
+     "name": "Zillertal Arena",
+     "score": 39,
+     "reasons": [
+      "etwas Neuschnee (1 cm)",
+      "kaum Sonne",
+      "wenig Schnee (45 cm am Berg)",
+      "1:45 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "kitzbuehel",
+     "name": "Kitzbühel",
+     "score": 38,
+     "reasons": [
+      "kaum Sonne",
+      "1:45 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "steinplatte",
+     "name": "Steinplatte Waidring",
+     "score": 38,
+     "reasons": [
+      "kaum Sonne",
+      "wenig Schnee (17 cm am Berg)",
+      "1:35 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "alpbachtal",
+     "name": "Ski Juwel Alpbachtal Wildschönau",
+     "score": 35,
+     "reasons": [
+      "kaum Sonne",
+      "1:35 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "mayrhofen",
+     "name": "Mayrhofen (Penken / Ahorn)",
+     "score": 33,
+     "reasons": [
+      "etwas Neuschnee (1 cm)",
+      "kaum Sonne",
+      "1:50 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "hochzillertal",
+     "name": "Hochzillertal – Hochfügen",
+     "score": 33,
+     "reasons": [
+      "etwas Neuschnee (1 cm)",
+      "kaum Sonne",
+      "Böen bis 77 km/h",
+      "1:35 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "axamerlizum",
+     "name": "Axamer Lizum",
+     "score": 32,
+     "reasons": [
+      "kaum Sonne",
+      "Böen bis 82 km/h",
+      "1:50 h Anfahrt"
+     ]
+    },
+    {
+     "resortId": "garmisch",
+     "name": "Garmisch-Classic",
+     "score": 30,
+     "reasons": [
+      "etwas Neuschnee (2 cm)",
+      "Sonne ab 13 Uhr",
+      "1:15 h Anfahrt",
+      "keine Snowcard – Tageskarte nötig"
+     ]
+    },
+    {
+     "resortId": "arlberg",
+     "name": "Arlberg (St. Anton / Lech)",
+     "score": 29,
+     "reasons": [
+      "6 cm Neuschnee",
+      "Sonne ab 11 Uhr",
+      "2:50 h Anfahrt",
+      "keine Snowcard – Tageskarte nötig"
+     ]
+    },
+    {
+     "resortId": "sudelfeld",
+     "name": "Sudelfeld",
+     "score": 13,
+     "reasons": [
+      "kaum Sonne",
+      "wenig Schnee (2 cm am Berg)",
+      "1:00 h Anfahrt",
+      "keine Snowcard – Tageskarte nötig"
+     ]
+    },
+    {
+     "resortId": "spitzingsee",
+     "name": "Spitzingsee",
+     "score": 13,
+     "reasons": [
+      "kaum Sonne",
+      "wenig Schnee (2 cm am Berg)",
+      "1:00 h Anfahrt",
+      "keine Snowcard – Tageskarte nötig"
+     ]
+    }
+   ]
+  }
+ ]
+}
